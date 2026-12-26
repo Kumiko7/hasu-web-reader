@@ -564,8 +564,7 @@ Milestones and status: `docs/campus-roadmap.md` (GitHub milestone "Campus walk")
     - **Single-MV mismatches** (#577: Marshall Maximizer's hexagon wall, Tondemo Wonderz's screens, I'm Mine's hidden
       crowd, 好きなことだけでいいです's giant props, STAGE OF SEKAI's fireworks, small ones in KILLER and メリュー).
   - **Lighting and post differences**: #367 closed 2026-12-25 (PR #565, in beta: the light components' prefab values, the
-    game's depth of field). Left:
-    - **ウミユリ海底譚's bright blue stage** (#566), where the official video is near-black.
+    game's depth of field; #566 closed 2026-12-26: the 3.0.0 data, not a fault, the upload predates the MV's remake). Left:
     - **私の恋はヘルファイア's see-through dancer** at 46 and 121 s (#567).
     - **Blur weaker than some uploads** (#568): the effects' own CoC target.
     - The stage's ColorTrack / IntensityTrack (8 MVs) are being done with #365.
