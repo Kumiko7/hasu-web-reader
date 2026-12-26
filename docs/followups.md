@@ -559,12 +559,17 @@ Milestones and status: `docs/campus-roadmap.md` (GitHub milestone "Campus walk")
     fixed by earlier PRs. PR #578 (in beta-slice/pjsk-mv; the beta rebuild waits on beta-slice/gacha's conflict with main)
     adds the crowds' penlights (21 MVs), the decorations' lens flares (6 MVs played, 6 held for #575) and Force over
     Lifetime (glow's rain). Left, each its own issue:
-    - **Particle Trails** (#571, 54 MVs: Regulus's shooting star, Mirai's green lasers, 熱風's ribbons).
+    - Particle Trails played since 2026-12-26 (#571, PR #606). Left: **Unity's seed-0 particle randoms** (#607:
+      Regulus's shooting stars fly a random direction, ours another, off its camera's 2 m of sky), **スイートマジック's
+      streamers** at 86 s fewer and shorter than the video's (#608), and **trail leftovers** (#609: draw order against
+      the particles, moving world-space trails evaluated each frame, ribbon edge cases).
     - **Particle Noise and Collision** (#572, 173 and 21 MVs; Unity's noise function isn't public: **ask** before a lookalike).
     - **The light control groups' ColorTrack / IntensityTrack** (#575, 8 MVs; also the held lens flares).
     - **TextMeshPro text tracks** (#576: おこちゃま戦争's wall of lyrics).
     - **The penlight pattern-texture variant** (#573, Hello, Happy World! only).
-    - **Same-named siblings share a stage node id** (#574).
+    - **Same-named siblings share a stage node id** (#574). The effects exporter's side was fixed with #571 (2026-12-26:
+      a repeated name gets `#2`, `#3` … in its id, clips bind the first; 458 particle systems in 36 MVs); the stage
+      exporter's is left.
     - **Single-MV mismatches** (#577: Marshall Maximizer's hexagon wall, Tondemo Wonderz's screens, I'm Mine's hidden
       crowd, 好きなことだけでいいです's giant props (effects, not its CopyTransforms: 2026-12-26) and missing pan wall,
       STAGE OF SEKAI's fireworks, エンヴィーベイビー's red balloons, ルーマー's soft focus at 57.8 and 116.7 s, small ones in
