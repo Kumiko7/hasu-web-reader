@@ -370,6 +370,10 @@ Milestones and status: `docs/campus-roadmap.md` (GitHub milestone "Campus walk")
 
 ## Story reader (`index.html`)
 
+- **Cast swap: constraint weights by true slerp** (#598) (2026-12-26, from #428): `sekaiRigDriver` blends each constraint
+  by its weight with three's slerp (Airi's skirt AimConstraints, 0.25–0.7). Unity's `ConstraintJob::ComputeConstraints`
+  (2022.3.62f2 editor binary) calls no `acosf` / `sinf`, so its blend is something else. Read it or measure it in
+  Unity; change the approved port only if Unity disagrees.
 - **Top mip levels upload during the opening** (#385) (2026-12-21; docs/story-reader.md "What ASTC costs the CPU"): with
   ASTC sets, props and backgrounds (#369, #377), 103-ep15-part1's line 1 voice came 1 s later than with `?astc=0` (6.6 vs
   5.6 s, CPU slowed 4×), its main thread busier and with more long tasks; 105-ep6-part5 showed no delay. Suspected: the
@@ -509,9 +513,6 @@ Milestones and status: `docs/campus-roadmap.md` (GitHub milestone "Campus walk")
 - **Stage tab: names, not ids** (#579) (2026-12-26, from #543): the admin's Stage tab lists stages, songs and cards by the
   game's ids; the names are in the beta's `public/data/idol-stage/`, behind its sign-in (`docs/monitoring.md`, "Stage reports").
 
-- **`render_costume_thumbs.mjs` on the heavy-browser lock** (#274) (2026-12-19): #271 put the headless Chrome scripts on
-  `scripts/heavy_lock.mjs` and `headless_live.mjs` on a DevTools pipe, but not the thumbnail runner: changing it flags all
-  467 thumbnails (#148). Switch it to `launchChrome()` with the next re-render the thumbnails need anyway.
 - **`story_capture.mjs` varies run to run** (#159) (2026-12-16): a line's motion starts at a slightly different moment each
   capture (105 Episode 4 Part 3 line 1's Kosuzu pose; 103 Episode 4 Part 2 line 24's えだまめ motion about 1 s off in one
   run, not in another), on `main` as on a branch. Compare a motion's timing over two or three captures before calling it
