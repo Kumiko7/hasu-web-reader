@@ -562,7 +562,9 @@ Milestones and status: `docs/campus-roadmap.md` (GitHub milestone "Campus walk")
     - **The penlight pattern-texture variant** (#573, Hello, Happy World! only).
     - **Same-named siblings share a stage node id** (#574).
     - **Single-MV mismatches** (#577: Marshall Maximizer's hexagon wall, Tondemo Wonderz's screens, I'm Mine's hidden
-      crowd, 好きなことだけでいいです's giant props, STAGE OF SEKAI's fireworks, small ones in KILLER and メリュー).
+      crowd, 好きなことだけでいいです's giant props (effects, not its CopyTransforms: 2026-12-26) and missing pan wall,
+      STAGE OF SEKAI's fireworks, エンヴィーベイビー's red balloons, ルーマー's soft focus at 57.8 and 116.7 s, small ones in
+      KILLER and メリュー).
   - **Lighting and post differences**: #367 closed 2026-12-25 (PR #565, in beta: the light components' prefab values, the
     game's depth of field; #566 closed 2026-12-26: the 3.0.0 data, not a fault, the upload predates the MV's remake). Left:
     - **私の恋はヘルファイア's see-through dancer** at 46 and 121 s (#567).
@@ -570,7 +572,8 @@ Milestones and status: `docs/campus-roadmap.md` (GitHub milestone "Campus walk")
     - The stage's ColorTrack / IntensityTrack (8 MVs) are being done with #365.
 - **MV field audit** (#398, 2026-12-22): the exports checked field by field against the player (`docs/pjsk-mv.md`, "The
   field-by-field audit"). Fixed on the branch and in beta: fog, foreground blur, floor reflections (planar too),
-  effect light and keywords, clip choice, post track types, int curves, CopyTransform and StageObjDrawCameraSelect,
+  effect light and keywords, clip choice, post track types, int curves, CopyTransform and StageObjDrawCameraSelect
+  (these two and the planar reflection checked against the game's code and the videos 2026-12-26, #602),
   material channels, texture-only shaders, particle modes (world-space ones on a moving binding too), Unity's built-in
   meshes, monitors, sprites, ShaderProperty and skinned meshes in effect prefabs, effects on the sub camera's rig. Left:
   - **Sitting and guitar bodies** for the Original tile's PJSK dancers (35 and 42 MVs): `sit_body` / `guitar_body`
