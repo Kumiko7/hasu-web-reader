@@ -24,6 +24,11 @@ Other sessions have these. Check before starting something that overlaps.
   the live behind its filter (#582). Each mode's own layout landed 2026-12-25 (#592).
 - **School Idol Stage's screen-space UI particles ignore 3D rotation** (#625) (2026-12-26, from #621): `screen.ts` draws them
   turned about z only, while its world-placed ones tumble since #505 / #615.
+- **School Idol Stage: where a tiled SpriteRenderer starts its tiles** (#676) (2026-12-27, from #673): `pictures.ts` `tiled()` repeats
+  from the bottom left (Unity's manual), not measured in Unity; it may tile out from the centre. Shows only as the phase of the 4★
+  special appeals' line. Needs a Unity render from Terminal.app.
+- **Live Grand Prix result: the bonus multipliers are cut off on the left** (#677) (2026-12-27): ".35" for ×3.35, "5.2" for ×5.2 in the
+  Grand Prix Pt. bonus box; how the game's `_Magnificationlabel` fits longer text is to check in the prefab.
 - **Akiba Dome floor** (`fes-20250126`): the venue scene holds two venue sets,
   `Sc_bg030_AkibaDome` and `Sc_bg030_AkibaDome_AfterMC`, at the same place, so their floors z-fight. Which
   set shows when has to come from the game's code, not a guess (worktree `stage-floor`). The same session
