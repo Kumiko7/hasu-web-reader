@@ -195,7 +195,9 @@ Build:
 - **English sprites** (2026-12-27, the user): English captions beside the game's sprites, with no new art.
 - **Story and live gaps** (2026-12-27, the user): credited machine translation where no translation exists (a row in
   `docs/data-not-from-the-dump.md`).
-- **Still open (#657):** who sees app mode first.
+- **Who sees app mode first** (2026-12-27, the user): beta testers. It goes to everyone when the user says go and the
+  Feedback tab has no open blocker. Testers install the beta as an app after #656; until then they can use `?app=1` on a
+  beta link.
 
 ## Files touched (representative)
 - **Install and build:** `public/manifest.webmanifest` (plus a beta manifest and icon), the `*.html` entries,
