@@ -92,9 +92,9 @@ The Discord application for sign-in (made by the user, 2026-12-27): client id `1
 **implicit grant** (`response_type=token`, scope `identify`): Discord sends the page back to `stage.html` with an access token in the
 address's fragment; the page sends it to the service once, which asks Discord's `GET /oauth2/@me` whose it is, checks the application is
 ours and `identify` was granted, and hands back its own signed token (HMAC, 30 days, kept in the browser's localStorage). No client secret
-is needed, so none is stored anywhere. The redirect URLs registered in the Discord application (OAuth2 → Redirects) must be the beta's
+is needed, so none is stored anywhere. The redirect URLs registered in the Discord application (OAuth2 → Redirects) are the beta's
 two addresses' `/stage.html` (`https://hasu-beta-396219585185.us-central1.run.app/stage.html`,
-`https://hasu-beta-57nolsptda-uc.a.run.app/stage.html`) and `http://localhost:5173/stage.html` for local runs. Players appear on the
+`https://hasu-beta-57nolsptda-uc.a.run.app/stage.html`) and `http://localhost:5173/stage.html` for local runs (added by the user, 2026-12-27). Players appear on the
 rankings under their Discord display name (`global_name`, else the username; the user, 2026-12-27).
 
 ## The site's run of them
@@ -132,7 +132,7 @@ another checkout. Redeploy it after a beta rebuild that changes `src/stage/` or 
   boards alone), `moderation.json` (`hidden`: players
   left off the rankings).
 - **Which stages are open**: a stage opens once the one before it is cleared (its first target) in a run the service saw, counted or
-  a rehearsal (data-not-from-the-dump). A counted run plays once a day per series where `PlayLimitCount` says so (103期: 1); without
+  a rehearsal (approved by the user, 2026-12-27; data-not-from-the-dump). A counted run plays once a day per series where `PlayLimitCount` says so (103期: 1); without
   that, clearing A-1 → A-4 by counted runs alone would take four days.
 - **Moderation**: the admin site's Grand Prix tab (`docs/monitoring.md`) shows each day's board and hides a player from the rankings
   (`moderation.json`); players delete their own data from the banner.
