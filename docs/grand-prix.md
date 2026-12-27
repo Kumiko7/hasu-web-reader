@@ -68,6 +68,12 @@ The HTTP captures (2026-06) were taken after the service ended and have no Grand
   page's `canPlay` doesn't take yet; the Grand Prix's own section and stage-skill texts and names need English (`translate_stage_text.py`
   reads `grandprix.json` then).
 
+## Discord
+
+The Discord application for sign-in (made by the user, 2026-12-27): client id `1586668121438158973` (public). Its client secret goes
+into Secret Manager in hasu-archive, never into chat, issues or the repo. The redirect URL is set once the Grand Prix service has its
+address (phase 4). Sign-in asks only for `identify`.
+
 ## The site's run of them
 
 - Personal Grand Prix only, on their anniversaries, one 期 a year in turn (2027 103期, 2028 104期, 2029 105期, then round again).
