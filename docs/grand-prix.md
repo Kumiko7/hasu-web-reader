@@ -82,9 +82,12 @@ The HTTP captures (2026-06) were taken after the service ended and have no Grand
   Playwright's WebKit is killed on this Mac): `src/stage/tools/replay-check.mjs`, records from `flow.mjs RECORD=…` (`PLAYER=`
   random taps, `APPEAL=`). About 15–50 KB a record, 5 KB gzipped.
 - Phases 4 and 5 (2026-12-27): the service and the page's part, below.
-- Known limits (followups, #650): the page knows its run's seed (the game's draws are on the client too), so a player could plan
-  around coming draws, and automated play could post top scores. A page drawing more than 240 frames a second of song would make a
-  record the check refuses.
+- Known limits, accepted by the user 2026-12-27 (#650): the page knows its run's seed (the game's draws were on the client too), so a
+  player could plan around coming draws; automated play could post top scores (the admin tab hides a player). The game's play limits are
+  kept as they are (`PlayLimitCount`: 1 a series a day in 103期, none in many later ones), not capped further. The page moves the live on
+  at most 240 times a second of song (`MAX_RATE`, play.ts; #670), so a faster screen never makes a record the check refuses.
+- The result's bonus factors (#659, fixed by #670): the rows sit in a VerticalLayoutGroup that controls their width, which the renderer
+  didn't do on a group's other axis, so the factors were drawn off the rows' left edge; `screen.ts` `arrange` now does both axes.
 
 ## Discord
 

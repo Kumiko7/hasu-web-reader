@@ -19,9 +19,6 @@ Other sessions have these. Check before starting something that overlaps.
 - **Grand Prix sign-in by PKCE, for every client** (#663) (2026-12-27): Discord documents PKCE since 2026-12-22 and discourages the
   implicit grant the beta uses. It has to work for the site, the installed PWA (iPhone home-screen apps can come back from discord.com in
   Safari) and later native apps (custom-scheme or loopback redirects); offline rehearsals could be sent later. Not a blocker for 2027-01-10.
-- **The Grand Prix result's bonus factors are clipped** (#659) (2026-12-27): ×1.35 shows as ".35" at 390×844; check the prefab first.
-- **What the Grand Prix replay can't catch** (#650) (2026-12-27, `docs/grand-prix.md`): the page knows its run's seed, automated play
-  passes, and more than 240 frames a second of song is refused. The user's call, with the service.
 - **School Idol Stage's result, against the game** (2026-12-25, checked with #580; the stars' re-export #583 and the voice and music
   #584 landed): its own background, the center's card art when cleared and the stage's picture when failed, where ours leaves
   the live behind its filter (#582). Each mode's own layout landed 2026-12-25 (#592).
