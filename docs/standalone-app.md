@@ -164,9 +164,9 @@ Build:
    feature-specific English in. Story subtitles keep their EN / JP / both choice.
 2. **Masterdata names** (episodes, songs, cards, costumes, units, banners): one generated English table, with each
    row's source noted.
-3. **Sprites with Japanese baked in:** default to the game's sprite with an English caption beside it. New English art
-   needs the user's OK and a row in `docs/data-not-from-the-dump.md`.
-4. **A coverage report** listing the story parts and lives that have no English. The gap policy is the user's call.
+3. **Sprites with Japanese baked in:** the game's sprite with an English caption beside it (the user, 2026-12-27).
+4. **A coverage report** listing the story parts and lives that have no English, and credited machine translation for
+   them (the user, 2026-12-27).
 5. **`scripts/english_audit.mjs`:** Playwright walks every app-mode screen in English. It fails on visible CJK text
    outside a subtitle's Japanese line, and on uncaptioned sprites from step 3.
 
@@ -191,10 +191,11 @@ Build:
 | 3: English | 2–4 weeks | spread across phases, then the audit |
 | Later: wrappers | 1–2 weeks if wanted | `hasu-archive-apps` |
 
-## Decisions still open (on #657 and #658, `needs-decision`)
-- English sprites: captions only, or new art (an exception row)?
-- Story and live gaps: badge only, or credited machine translation?
-- Who sees app mode first: beta testers, or everyone after the mockup is approved?
+## Decisions
+- **English sprites** (2026-12-27, the user): English captions beside the game's sprites, with no new art.
+- **Story and live gaps** (2026-12-27, the user): credited machine translation where no translation exists (a row in
+  `docs/data-not-from-the-dump.md`).
+- **Still open (#657):** who sees app mode first.
 
 ## Files touched (representative)
 - **Install and build:** `public/manifest.webmanifest` (plus a beta manifest and icon), the `*.html` entries,
