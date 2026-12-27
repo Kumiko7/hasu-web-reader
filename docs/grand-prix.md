@@ -57,6 +57,31 @@ The HTTP captures (2026-06) were taken after the service ended and have no Grand
 | R7 | Safety, guarantee, skip | left out (no values in the dump) | not in the dump |
 | R8 | Day and times | masterdata times are UTC; a day is 04:00–03:59 JST | above |
 
+## Scoring by client version (read 2026-12-27; not built)
+
+The site scores every Grand Prix by 5.1.0's rules. Older clients scored LOVE differently. The Android builds from 2.4.30 on are
+on APKPure (its app API, `api.pureapk.com/m/v3/cms/app_version?package_name=com.oddno.lovelive`, lists each with a download link; the
+user OK'd fetching them, 2026-12-27), nothing older: the 2023–24 clients of 103期 and most of 104期 aren't there. Builds read so far, in
+`~/.cache/hasu-web-reader/old-apk/dl/` and dumped under `.inspect-tmp/idol-stage/ver/<version>/` (`ver/mkver.sh <version> <xapk>`:
+Il2CppDumper with `GenerateStruct`, a `names.db`, and an `rd.sh` that reads that build): 2.4.30, 2.4.40, 4.1.10, 4.2.0, 4.3.0, 4.4.0, 4.5.0,
+4.7.0, 4.10.0, 4.10.2, 4.11.1, 4.12.0, 5.0.0. "First seen" is APKPure's upload date, which can trail the release by days.
+
+| Builds (first seen) | LOVE of one collection (`CalculateScore`) | Normal collection's cap (`GetAddScoreMax`) | Heart limit's max | Voltage | Grand Prix in it |
+|---|---|---|---|---|---|
+| ≤ 2.4.30 (2025-02-05) | all in `float`; `fcvtps` to `int`, so every collection, normal or not, stops at 2,147,483,647; Average over `float` | none (the `int`) | 999 | levels 1–10 from `GameDefine.VoltageThresholds` (up to 601); rank by hearts × level alone | 803101–804110; 804111 (02-06) unless 2.4.40 was out |
+| 2.4.40–4.2.0 (02-14 → 07-10) | `double`, `long`; ×0.2 ones capped at 2³¹−1 | `ceil((Base + Add × (n − Min)) × (2³¹−1) / 10000)` from `StageScoreMultiplierSettings`, else 2³¹−1 | 9,999 | same, 1–10 | 804112, 805101–805103; 805104 (07-10) unless 4.3.0 was out |
+| 4.3.0–4.5.0 (07-18 → 08-27) | same | heart term + voltage term (`StageVoltageLevelSettings.ScoreMultiplier`) + Attract `ceil(min(√(A/1000), 100) × 10)/10`, then × (2³¹−1), when `EnableMasterVoltageSettings` | 9,999 | levels from `StageVoltageLevelThresholds`; rank kept in the level's `MinHeartRank`–`MaxHeartRank` | 805105, 805106 |
+| 4.7.0–4.10.0 (09-30 → 2026-01-05) | same | Attract in 2 bands, at most 200 (`A ≤ 10,000,000`: √(A/1000); above: √((A − 10⁷)/9000) + 100) | 100,000 | same | 805107–805111 |
+| 4.10.2 (2026-03-05) | same, buffs in `double` | 4 bands, at most 400 | 200,000 | same | none |
+| 4.11.1 → 5.1.0 (03-10 →) | same | 6 bands, at most 1600 (5.1.0's, `docs/school-idol-stage.md`) | 10,000,000 | same | 805112 (03-11), 806101 |
+
+- The ×0.2 collections (overflow, running out) are capped at 2³¹−1 in every build read.
+- The masterdata of each time is gone with the server; only the final tables exist. The user said to take the older tables' values
+  from the pasted community notes of 2026-12-27 where needed (they agree with the final `StageScoreMultiplierSettings` up to 10,000
+  hearts and the final `StageVoltageLevelSettings` from level 41).
+- A comparison of all the card game's methods (`ver/methdiff.py <dirA> <dirB>`, mnemonics and immediates) finds 81 changed even between
+  5.0.0 and 5.1.0, so it needs reading method by method before it says what else changed; only the scoring above has been read.
+
 ## Built so far
 
 - Phase 1 (#640, 2026-12-27): `public/data/idol-stage/grandprix.json` by `build_stage_data.py` (the 34 personal Grand Prix with times,
