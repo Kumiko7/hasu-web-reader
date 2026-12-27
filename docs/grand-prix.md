@@ -196,8 +196,8 @@ another checkout. Redeploy it after a beta rebuild that changes `src/stage/` or 
   song's length plus 3 hours of its start (loading, pauses, a locked phone). A token stops working once its player's data is deleted.
 - **The page** (`src/stage/gp/api.ts`, `page/grandPrix.ts`, `page/GrandPrixPanel.tsx`; phase 5): in the Live Grand Prix mode, a
   banner with the Grand Prix's logo, days, status (Day n of N), sign-in, and each series' plays left and best Pt. today; the rankings
-  (個人ランキングスコア, each stage's Pt., the whole Grand Prix; 当日 and 前日) with "Your rank"; the start confirm with the game's words
-  (TPopupLiveGrandPrixStartConfirm). A stage of the Grand Prix on now has **Rehearsal** and **Play** (counted; the service's seed; it
+  (個人ランキングスコア, each stage's Pt., the whole Grand Prix; 当日 and 前日) with "Your rank"; the start confirm (after the game's
+  TPopupLiveGrandPrixStartConfirm, in plain English since #683). A stage of the Grand Prix on now has **Rehearsal** and **Play** (counted; the service's seed; it
   can't be started over); the result shows the service's Pt. and what it added to the day's best. Signed out, or another Grand Prix,
   is a rehearsal in this browser as before.
 - **Local run**: `GP_LOCAL_DIR=<folder> GP_DEV_SIGNIN=1 GP_ORIGINS=http://localhost:5173 GP_PREVIEW=803107@<today> node
