@@ -91,14 +91,26 @@ The HTTP captures (2026-06) were taken after the service ended and have no Grand
 
 ## Discord
 
-The Discord application for sign-in (made by the user, 2026-12-27): client id `1586668121438158973` (public). Sign-in is Discord's
-**implicit grant** (`response_type=token`, scope `identify`): Discord sends the page back to `stage.html` with an access token in the
-address's fragment; the page sends it to the service once, which asks Discord's `GET /oauth2/@me` whose it is, checks the application is
-ours and `identify` was granted, and hands back its own signed token (HMAC, 30 days, kept in the browser's localStorage). No client secret
-is needed, so none is stored anywhere. The redirect URLs registered in the Discord application (OAuth2 → Redirects) are the beta's
-two addresses' `/stage.html` (`https://hasu-beta-396219585185.us-central1.run.app/stage.html`,
-`https://hasu-beta-57nolsptda-uc.a.run.app/stage.html`) and `http://localhost:5173/stage.html` for local runs (added by the user, 2026-12-27). Players appear on the
-rankings under their Discord display name (`global_name`, else the username; the user, 2026-12-27).
+The Discord application for sign-in (made by the user, 2026-12-27): client id `1586668121438158973` (public). Sign-in asks only for
+`identify`, and players appear on the rankings under their Discord display name (`global_name`, else the username; the user, 2026-12-27).
+
+**Authorization code with PKCE** (since #671, 2026-12-28; before it, the implicit grant, which put the token in the page's address and
+which Discord calls fit only for prototypes):
+1. The page or app makes a random verifier, kept in its own storage, and sends Discord only its SHA-256 (`code_challenge`, S256) with
+   `redirect_uri` = the service's `https://hasu-gp-396219585185.us-central1.run.app/auth/discord/callback` (`GP_PUBLIC_URL`) and
+   `state` = the sign-in's id (and, from a browser tab, the page to go back to).
+2. Discord sends the browser to the callback with a one-time code; the service keeps it under the id for 10 minutes. A tab is sent
+   back to its page with `?gp_signin=<id>` (only to `GP_ORIGINS`); an installed app's window shows "Go back to the app".
+3. The page or app claims it (`POST /auth/discord/claim {id, verifier}`); the service swaps the code with Discord's token endpoint
+   (form-encoded, **no client secret**: Discord takes PKCE without one; probed 2026-12-28: `invalid_grant`, not `invalid_client`), checks
+   `GET /oauth2/@me` (our application, `identify`), and hands back its own token (HMAC, 30 days). The Discord token isn't kept.
+
+A copied code is useless without the verifier, and each is claimed once. It works for every client: a browser tab (a trip to Discord and
+back), the installed PWA (Discord in a window, the app asking every 2 s; on an iPhone that window may be Safari, so the app also claims on
+its next start), and later native apps (the system browser and the same claim). The one redirect URL registered in the Discord
+application is the callback above; the earlier `/stage.html` ones aren't used any more. Checks: `services/gp/server.test.mjs` (Discord
+standing in, checking the verifier) and `src/stage/tools/gp-signin-check.mjs` (the real page in Chrome as a tab and as an installed app,
+Discord's page caught and approved).
 
 ## The site's run of them
 
@@ -116,8 +128,7 @@ rankings under their Discord display name (`global_name`, else the username; the
   for local runs). The tab also lists the anniversaries the beta runs, from the service's `GET /schedule`. (The industry's usual tools,
   from a research handoff 2026-12-27: a fake clock in tests, a re-dated copy, a moved clock on a test server or season; per-player clocks
   on shared rankings are avoided.)
-- Discord sign-in; any card, max level; DR cards refused; the server replays each run on the engine to get its LOVE. Sign-in moves to
-  PKCE for every client (the site, the installed PWA, later apps) in #663.
+- Discord sign-in (code + PKCE, above); any card, max level; DR cards refused; the server replays each run on the engine to get its LOVE.
 - Tracking: #638 (phases 0–6). Every Grand Prix issue and PR carries the `grand-prix` label (since 2026-12-27; with `idol-stage`):
   `gh issue list --label grand-prix`.
 
@@ -133,7 +144,8 @@ another checkout. Redeploy it after a beta rebuild that changes `src/stage/` or 
 |---|---|
 | `GET /season` | the Grand Prix the banner shows: a real one announced, on or showing its results, else the newest test event up, else the next; its days and series, and `shifted` (a test event's moved clock) |
 | `GET /schedule` | for the admin site: every personal Grand Prix, the anniversaries to come, the test events on their clocks, and which is on the banner |
-| `POST /auth/discord` | a Discord access token → the service's token and the player (`d<discord id>`, display name) |
+| `GET /auth/discord/callback` | Discord's return with a one-time code (PKCE, above): kept for the claim; a tab sent back to its page |
+| `POST /auth/discord/claim` | `{id, verifier}` → the code swapped with Discord → the service's token and the player (`d<discord id>`, display name); 202 while Discord hasn't returned yet |
 | `GET /me`, `DELETE /me` | the player and their part in the current season (clears, plays a day, bests a day); "delete my data": their runs, their season files and their places on every board |
 | `POST /run/start` | a counted run: checks the Grand Prix is on, the stage is its, the song is one the stage takes (`canPlay` with the Grand Prix's masterdata start), the deck (`buildSet`'s rules, no DR card), the stage is open (the one before cleared) and a play is left today (`PlayLimitCount`); uses the play and gives a seed |
 | `POST /run/finish` | the run's record: replayed on the set the service builds itself (`replay()`, which refuses what `problem()` finds wrong; a record of another seed or that stops before the song ends is refused); its LOVE, stars, bonus rows and Pt. (R1–R4); the day's best on the series and the board if it's higher. What the page says it got is only logged when it differs (`gp_run_differs`) |

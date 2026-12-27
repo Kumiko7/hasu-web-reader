@@ -16,9 +16,8 @@ Other sessions have these. Check before starting something that overlaps.
   sign-in, server-replayed runs, daily leaderboards. Phases 0–5 done 2026-12-27 (research and approvals, data and assets, offline
   rehearsals, the run record and its replay, the service `hasu-gp`, the page's banner, runs and rankings); a preview runs on the beta
   until 2027-01-01, and the admin site's Grand Prix tab hides players. Left: the anniversaries' launch, from 2027-01-10.
-- **Grand Prix sign-in by PKCE, for every client** (#663) (2026-12-27): Discord documents PKCE since 2026-12-22 and discourages the
-  implicit grant the beta uses. It has to work for the site, the installed PWA (iPhone home-screen apps can come back from discord.com in
-  Safari) and later native apps (custom-scheme or loopback redirects); offline rehearsals could be sent later. Not a blocker for 2027-01-10.
+- **Grand Prix rehearsals played offline, sent when back online** (#672) (2026-12-28, from #663): with #655, keep a signed-in
+  rehearsal's record and send it to `/run/rehearsal` later, so its clears count.
 - **School Idol Stage's result, against the game** (2026-12-25, checked with #580; the stars' re-export #583 and the voice and music
   #584 landed): its own background, the center's card art when cleared and the stage's picture when failed, where ours leaves
   the live behind its filter (#582). Each mode's own layout landed 2026-12-25 (#592).
