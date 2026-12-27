@@ -57,6 +57,17 @@ The HTTP captures (2026-06) were taken after the service ended and have no Grand
 | R7 | Safety, guarantee, skip | left out (no values in the dump) | not in the dump |
 | R8 | Day and times | masterdata times are UTC; a day is 04:00–03:59 JST | above |
 
+## Built so far
+
+- Phase 1 (#640, 2026-12-27): `public/data/idol-stage/grandprix.json` by `build_stage_data.py` (the 34 personal Grand Prix with times,
+  term, tabs, bonus ladders keyed by rarity / member then limit break / level, 3 series × 4 stages in the other modes' stage shape plus
+  `level`, `clear`, `after`, `skip`; the daily points table; and the sections and live stages they use, kept out of `sections.json`);
+  the logos (`export_stage_cards.py logo` → `cards/logo/`) and the screens (`export_stage_ui.py grandprix gpranking gpconfirm` →
+  `ui/`), uploaded with the user's OK.
+- For phase 2: eight 104期 stages name their songs by generation (`QuestMusicsType` 6, GenerationsDesignationMusicType), which the
+  page's `canPlay` doesn't take yet; the Grand Prix's own section and stage-skill texts and names need English (`translate_stage_text.py`
+  reads `grandprix.json` then).
+
 ## The site's run of them
 
 - Personal Grand Prix only, on their anniversaries, one 期 a year in turn (2027 103期, 2028 104期, 2029 105期, then round again).

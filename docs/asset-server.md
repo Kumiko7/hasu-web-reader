@@ -178,7 +178,8 @@ live/
                            (withmeets_batch.py; -2 would be a second stream that day)
   idol-stage/              School Idol Stage, the card game (beta only, stage.html; docs/school-idol-stage.md): spine/ (531 dancers: .skel and
                            .atlas gzipped, .webp), dance/, bg/, fx/ (cut-ins), ui/, cards/ (with frame/ and chara/ for
-                           the result's play report since 2026-12-26: 59 deck frames, 544 cut-outs, 23 MB), heart/,
+                           the result's play report since 2026-12-26: 59 deck frames, 544 cut-outs, 23 MB; logo/, the 34
+                           personal Live Grand Prix logos, 2.9 MB, 2026-12-27, docs/grand-prix.md), heart/,
                            sound/. Under live/ because the signer already serves that prefix
   sifas-so1060/            a SIFAS MV danced by Hasu members (sifas_export.py, a side quest on the beta only;
                            uploaded 2026-12-19, nothing on main links to it): no venue, expressions or items
