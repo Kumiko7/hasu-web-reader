@@ -102,6 +102,8 @@ jobs:
           npm run build
           test -f dist/collection.html
           test -f dist/calendar.html
+          # no service worker on the beta until its installed app has a name and a way in (docs/standalone-app.md, phase 1)
+          test ! -e dist/sw.js
 
       - name: Typecheck and build
         env:
@@ -119,6 +121,12 @@ jobs:
           # the calendar and the card collection are beta only (vite.config.ts builds them with VITE_BETA=1)
           test ! -e dist/calendar.html
           test ! -e dist/collection.html
+          # the service worker (sw/sw.ts): its list has the offline page and data/'s top-level indexes, never data/'s
+          # folders (500 MB) or the share pages
+          test -f dist/sw.js
+          grep -q '"url":"offline.html"' dist/sw.js
+          grep -q '"url":"data/catalog.json"' dist/sw.js
+          ! grep -q -E '"url":"(data/[^"]*/|card/|gacha/)' dist/sw.js
 
       - name: Headless render
         run: |
