@@ -131,6 +131,8 @@ choreo viewer, `live.html`), the way the game showed them, and the cast in 3D (`
   cameras, venues, lighting and moving lights, the crowd, the archive list, the cast editor, the character viewer.
 - `docs/school-idol-stage.md`: the card game being rebuilt for the beta (`src/stage/`, on `beta-slice/idol-stage`): its
   rules, effects, data and how to read its code.
+- `docs/grand-prix.md`: the Live Grand Prix on School Idol Stage (#638): what the dump holds of it, and the rules the game kept
+  on its server, reconstructed for the user's approval.
 - `docs/asset-server.md`: the bucket, the `hasu-asset-signer` service, uploading, asset versions
   and caching, local capture & offline MP4 export.
 - `docs/pjsk-cast-swap.md`: Project SEKAI models standing in for the Hasu cast (the reader's cast setting
