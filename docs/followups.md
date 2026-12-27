@@ -13,7 +13,7 @@ Other sessions have these. Check before starting something that overlaps.
 - **School Idol Stage in the browser** (#490) (2026-12-23, `docs/school-idol-stage.md`): on `beta-slice/idol-stage`. Every effect, song, card and solo stage is
   in, with the cut-ins, special appeals, voices and the page (2026-12-24). Left: what `docs/school-idol-stage.md` lists under "What stands in".
 - **The Live Grand Prix on the site** (#638) (2026-12-27, `docs/grand-prix.md`): personal Grand Prix on their anniversaries, Discord
-  sign-in, server-replayed runs, daily leaderboards. Phase 0 (research, the reconstructions to approve) is in the doc; phases 1–6 to do.
+  sign-in, server-replayed runs, daily leaderboards. Phase 0 done (research; every reconstruction approved 2026-12-27); phases 1–6 to do.
 - **School Idol Stage's result, against the game** (2026-12-25, checked with #580; the stars' re-export #583 and the voice and music
   #584 landed): its own background, the center's card art when cleared and the stage's picture when failed, where ours leaves
   the live behind its filter (#582). Each mode's own layout landed 2026-12-25 (#592).

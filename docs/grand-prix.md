@@ -3,8 +3,8 @@
 The game's competition on School Idol Stage: for 4–6 days every player's best Grand Prix Pt. on a set of stages were ranked, day by
 day and over the whole event. The site is to run them again, as personal Grand Prix on the beta first (#638, agreed 2026-12-27:
 Discord sign-in, any card at max level, server-checked runs, daily leaderboards). This doc is what the 5.1.0 dump says about it, and
-the rules the game kept on its server, which are reconstructed and need the user's approval one by one
-(`docs/data-not-from-the-dump.md`).
+the rules the game kept on its server, reconstructed and approved by the user one by one (2026-12-27;
+`docs/data-not-from-the-dump.md`).
 
 ## What the dump holds (read 2026-12-27)
 
@@ -44,7 +44,7 @@ the rules the game kept on its server, which are reconstructed and need the user
 
 The HTTP captures (2026-06) were taken after the service ended and have no Grand Prix traffic.
 
-## Reconstructions (each needs the user's OK)
+## Reconstructions (all approved by the user, 2026-12-27)
 
 | # | Rule | Proposal | Evidence |
 |---|---|---|---|
