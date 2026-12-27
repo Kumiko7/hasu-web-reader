@@ -551,8 +551,9 @@ Milestones and status: `docs/campus-roadmap.md` (GitHub milestone "Campus walk")
     fixed by earlier PRs. PR #578 (in beta-slice/pjsk-mv; the beta rebuild waits on beta-slice/gacha's conflict with main)
     adds the crowds' penlights (21 MVs), the decorations' lens flares (all 12 MVs since #575, PR #612) and Force over
     Lifetime (glow's rain). Left, each its own issue:
-    - Particle Trails played since 2026-12-26 (#571, PR #606). Left: **Unity's seed-0 particle randoms** (#607:
-      Regulus's shooting stars fly a random direction, ours another, off its camera's 2 m of sky), **スイートマジック's
+    - Particle Trails played since 2026-12-26 (#571, PR #606). Left: **Unity's particle randoms** (#607: worked out
+      from the engine on 2026-12-26 and written up in docs/pjsk-mv.md, "The randoms"; a cone's in-cone random direction
+      landed with PR #632, which brought Regulus's stars into frame; the full particle-for-particle port is left), **スイートマジック's
       streamers** at 86 s fewer and shorter than the video's (#608), and **trail leftovers** (#609: draw order against
       the particles, moving world-space trails evaluated each frame, ribbon edge cases).
     - **Particle Noise and Collision** (#572, 173 and 21 MVs; Unity's noise function isn't public: **ask** before a lookalike).
