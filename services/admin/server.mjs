@@ -27,6 +27,9 @@ import { createGpStore } from "../shared/gpStore.mjs";
 import { VIEWER_BGS, VIEWER_FAILS } from "../shared/viewerReport.mjs";
 import { SIGNIN_PAGE_HEADERS, isLocal, log, readJsonBody, sameOriginJson, send } from "../shared/http.mjs";
 
+/** how far the Grand Prix preview's clock may be moved, either way (services/gp/server.mjs ignores more) */
+const GP_CLOCK_MAX_MS = 60 * 86_400_000;
+
 const PUBLIC_DIR = join(dirname(fileURLToPath(import.meta.url)), "public");
 const SIGNER = "hasu-asset-signer";
 const LOADS_MAX = 5000;
@@ -540,8 +543,10 @@ export function createAdminHandler({
   beta = null,
   betaSiteUrl = "",
   fixes = null,
-  /** the Live Grand Prix's bucket (../shared/gpStore.mjs) */
+  /** the Live Grand Prix's bucket (../shared/gpStore.mjs), and its service's address (GP_URL) */
   gp = null,
+  gpUrl = "",
+  fetchImpl = globalThis.fetch,
   previewUrl = "",
   devLogin = false,
   clock = () => Date.now(),
@@ -746,6 +751,25 @@ export function createAdminHandler({
       if (path === "/api/gp" || path.startsWith("/api/gp/")) {
         if (!gp) return send(res, 503, { error: "GP_BUCKET isn't set on this service" });
         if (req.method === "GET" && path === "/api/gp") return send(res, 200, await gp.overview());
+        // the preview's moved clock, and what the service shows with it (its /season)
+        if (req.method === "GET" && path === "/api/gp/clock") {
+          let season = null;
+          try {
+            const r = gpUrl ? await fetchImpl(`${gpUrl}/season`, { signal: AbortSignal.timeout(10_000) }) : null;
+            season = r?.ok ? await r.json() : null;
+          } catch {
+            // (the service didn't answer: the tab says so)
+          }
+          return send(res, 200, { clock: await gp.clock(), season });
+        }
+        if (req.method === "POST" && path === "/api/gp/clock") {
+          if (!sameOriginJson(req)) return send(res, 403, { error: "bad request origin" });
+          const { offsetMs } = await readJsonBody(req);
+          if (!Number.isInteger(offsetMs) || Math.abs(offsetMs) > GP_CLOCK_MAX_MS) return send(res, 400, { error: "offsetMs: whole ms, within 60 days" });
+          const moved = await gp.setClock(offsetMs, email, clock());
+          log("NOTICE", `grand prix preview clock moved by ${email}`, { event: "admin-gp-clock", email, offsetMs });
+          return send(res, 200, { clock: moved });
+        }
         if (req.method === "POST" && path === "/api/gp/hidden") {
           if (!sameOriginJson(req)) return send(res, 403, { error: "bad request origin" });
           const { user, hidden } = await readJsonBody(req);
@@ -849,6 +873,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     betaSiteUrl: process.env.BETA_SITE_URL || "",
     fixes: fixesStorage ? createFixStore(fixesStorage) : null,
     gp: gpStorage ? createGpStore(gpStorage) : null,
+    gpUrl: (process.env.GP_URL || "").replace(/\/+$/, ""),
     previewUrl: process.env.KARAOKE_PREVIEW_URL || process.env.BETA_SITE_URL || "",
     devLogin: process.env.NODE_ENV !== "production" && process.env.ADMIN_DEV_LOGIN === "1",
   });
