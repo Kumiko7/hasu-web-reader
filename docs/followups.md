@@ -552,7 +552,8 @@ Milestones and status: `docs/campus-roadmap.md` (GitHub milestone "Campus walk")
     Lifetime (glow's rain). Left, each its own issue:
     - Particle Trails played since 2026-12-26 (#571, PR #606). Left: **Unity's particle randoms** (#607: worked out
       from the engine on 2026-12-26 and written up in docs/pjsk-mv.md, "The randoms"; a cone's in-cone random direction
-      landed with PR #632, which brought Regulus's stars into frame; the full particle-for-particle port is left), **スイートマジック's
+      (PR #632) and gravity curves read at the system's time (PR #636) put Regulus's stars on the video's paths within
+      small offsets; the full particle-for-particle port is left), **スイートマジック's
       streamers** at 86 s fewer and shorter than the video's (#608), and **trail leftovers** (#609: draw order against
       the particles, moving world-space trails evaluated each frame, ribbon edge cases).
     - **Particle Noise and Collision** (#572, 173 and 21 MVs; Unity's noise function isn't public: **ask** before a lookalike).
