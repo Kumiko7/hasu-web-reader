@@ -113,7 +113,8 @@ rankings under their Discord display name (`global_name`, else the username; the
   a re-dated copy, a moved clock on a test server or season; per-player clocks on shared rankings are avoided.)
 - Discord sign-in; any card, max level; DR cards refused; the server replays each run on the engine to get its LOVE. Sign-in moves to
   PKCE for every client (the site, the installed PWA, later apps) in #663.
-- Tracking: #638 (phases 0–6).
+- Tracking: #638 (phases 0–6). Every Grand Prix issue and PR carries the `grand-prix` label (since 2026-12-27; with `idol-stage`):
+  `gh issue list --label grand-prix`.
 
 ## The service (`services/gp/`, phase 4)
 
