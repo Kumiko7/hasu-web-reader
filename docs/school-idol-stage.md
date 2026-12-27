@@ -164,7 +164,9 @@ one's open.
   (`CardView.Initialize`: art, plain small frame, skill icon and cost) and their uses, the center or singer tag, and the lent card's
   own layout (FRIEND, `friendFrameColor`, the card bigger). The popup grows with the rows, to 1920 − 30 at the most. Pictures:
   `export_stage_cards.py frame chara` (`cards/frame/`, 59; `cards/chara/`, 544, 22.7 MB), a play fetching its members' as the result
-  comes up.
+  comes up. Those sprites are tightly packed (a cut-out's rect 240 × 320, its packed part about 183 × 296 at `textureRectOffset`), so
+  they're saved at the rect with the part where it sits (`whole()`, #622, 2026-12-26); the exporter skips files that exist, so delete
+  old ones before re-exporting. Skill icons are packed the same way and aren't yet (#623).
 - Their words are the client's own, 1,529 of them in `TextManager`'s static constructor (0x41A63A8), read by `.inspect-tmp/idol-stage/texts.py`.
 - Words with an outline or underlay come from a distance field, as TextMeshPro's do: an atlas pixel is 1 / (2 × `_GradientScale`) of it
   (measured in the client's atlas).

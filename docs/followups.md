@@ -12,6 +12,9 @@ Other sessions have these. Check before starting something that overlaps.
 
 - **School Idol Stage in the browser** (#490) (2026-12-23, `docs/school-idol-stage.md`): on `beta-slice/idol-stage`. Every effect, song, card and solo stage is
   in, with the cut-ins, special appeals, voices and the page (2026-12-24). Left: what `docs/school-idol-stage.md` lists under "What stands in".
+- **School Idol Stage's skill icons are drawn stretched** (#623) (2026-12-26): `icon_skill_*` are packed sprites (rect 320 × 320, part 284 × 293
+  or 284 × 284) and `cards/icon/` has only the part; exporting at the rect as #622 does for the play report's pictures needs a re-upload of
+  all 1,872 (the user's call) and a look at the live's cards.
 - **School Idol Stage's result, against the game** (2026-12-25, checked with #580; the stars' re-export #583 and the voice and music
   #584 landed): its own background, the center's card art when cleared and the stage's picture when failed, where ours leaves
   the live behind its filter (#582). Each mode's own layout landed 2026-12-25 (#592).
