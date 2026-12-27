@@ -24,10 +24,6 @@ Other sessions have these. Check before starting something that overlaps.
 
 ## Choreo viewer (`live.html`)
 
-- **Costume catalog rebuilt from the bucket picks up non-lives** (#554) (2026-12-25, from #549):
-  `build_live_costume_catalog.py` takes every `live/*/index.json`, so its lives gain `charts` and the beta-only
-  `sifas-so1060`, and the committed `live_costumes.json` is behind the bucket (With×MEETS streams exported since).
-  #549 added only the song names. Skip non-lives and beta-only folders, then rebuild.
 - **Venue particles: stages 02 and 21 lack the inactive systems #35's exporter adds** (#614) (2026-12-26, from #505): a fresh
   `--venue` export adds 02's `StarShine/StarPinpoint` and six of 21's cloud systems (moon, tsubasa, costume change), stored
   inactive for a timeline to switch on; #505 uploaded only its own fields. Re-export, check the moments they're switched on
@@ -468,10 +464,6 @@ Milestones and status: `docs/campus-roadmap.md` (GitHub milestone "Campus walk")
 
 ## Front page (`src/Home.tsx`)
 
-- **Card page: a duo or trio card's "her cards" row shows only its first member** (#476) (2026-12-23): `CardPage.tsx`
-  builds the row and See all from `card.m[0]`; the list groups these cards under all their members since #474.
-- **Cards list: card 1953401 (member 1053) has a blank group heading** (#477) (2026-12-23): 1053 has no name in
-  `cards.json`; check the master data before labelling it.
 - **Gacha animation particles: size limits by height, 3D start rotation dropped** (#613) (2026-12-26, from #505): `scene.ts`
   `basisIn()` passes no aspect, and `particles.json` predates `rotationX` / `rotationY` (its mesh confetti turn about z only).
   Check against the game, then pass the aspect and re-export.
