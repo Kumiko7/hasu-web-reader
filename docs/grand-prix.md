@@ -62,8 +62,8 @@ The HTTP captures (2026-06) were taken after the service ended and have no Grand
 Each Grand Prix is scored as the client out at its start scored LOVE (`src/stage/engine/rules.ts`: `rulesAt(start)` picks the build,
 `RULES` its rules; `buildSet` takes the Grand Prix's start, the page from its group, the service from `s.gp.times[0]`; the banner says
 "Scored as the game was then (client 2.4.30)" for the ones before 4.11.1). Only the scoring follows the old clients; the rest of the live
-is 5.1.0's, the user's decision (2026-12-27, #685 closed: its fixes and upgrades keep the stage stable), and a deck can hold cards newer
-than the client (#686). The which-build dates below stay as they are (the user, 2026-12-27). The beta's first preview (103期第7回) had
+is 5.1.0's, the user's decision (2026-12-27, #685 closed: its fixes and upgrades keep the stage stable). A deck takes only the cards
+the game had (#686, #688; below). The which-build dates below stay as they are (the user, 2026-12-27). The beta's first preview (103期第7回) had
 its one run scored by 5.1.0's rules before #681; its scores were cleared from the bucket with the user's OK (2026-12-27). The Android builds from 2.4.30 on are
 on APKPure (its app API, `api.pureapk.com/m/v3/cms/app_version?package_name=com.oddno.lovelive`, lists each with a download link; the
 user OK'd fetching them, 2026-12-27), nothing older: the 2023–24 clients of 103期 and most of 104期 aren't there, so those Grand Prix
@@ -79,7 +79,7 @@ Il2CppDumper with `GenerateStruct`, a `names.db`, and an `rd.sh` that reads that
 | 4.3.0–4.5.0 (07-18 → 08-27) | same | heart term + voltage term (`StageVoltageLevelSettings.ScoreMultiplier`) + Attract `ceil(min(√(A/1000), 100) × 10)/10`, then × (2³¹−1), when `EnableMasterVoltageSettings` | 9,999 | levels from `StageVoltageLevelThresholds`; rank kept in the level's `MinHeartRank`–`MaxHeartRank` | 805105, 805106 |
 | 4.7.0–4.10.0 (09-30 → 2026-01-05) | same | Attract in 2 bands, at most 200 (`A ≤ 10,000,000`: √(A/1000); above: √((A − 10⁷)/9000) + 100) | 100,000 | same | 805107–805111 |
 | 4.10.2 (2026-03-05) | same, buffs in `double` | 4 bands, at most 400 | 200,000 | same | none |
-| 4.11.1 → 5.1.0 (03-10 →) | same | 6 bands, at most 1600 (5.1.0's, `docs/school-idol-stage.md`) | 10,000,000 | same | 805112 (03-11), 806101 |
+| 4.11.1 → 5.1.0 (03-10 →) | same | 6 bands, at most 1600 (5.1.0's, `docs/school-idol-stage.md`) | 10,000,000 | same | 805112 (03-11); 806101 on 4.12.0 (04-02), which scores the same and has every effect |
 
 - The ×0.2 collections (overflow, running out) are capped at 2³¹−1 in every build read.
 - The masterdata of each time is gone with the server; only the final tables exist. The user said to take the older tables' values
@@ -99,6 +99,24 @@ Il2CppDumper with `GenerateStruct`, a `names.db`, and an `rd.sh` that reads that
   method added or removed, and the 13 `methdiff.py` still flags differ by one load at a method's edge.
 - `ver/methdiff.py <dirA> <dirB>` compares the card game's methods by mnemonics and immediates, ignoring offsets, branch targets and
   instruction order. From 2.4.30 to 5.1.0 it finds 778 changed, 259 only in 2.4.30, 982 only in 5.1.0 (#685).
+
+**Only the cards the game had** (#686, the user's picks 2026-12-27; built in #688). A card is out of a Grand Prix if it first came out
+on a banner after the Grand Prix began, or if any effect it can reach is one the client of the time lacked (`library.ts` `outBy`,
+`notOutYet`):
+- **Dates.** `cards.json`'s `since` (`build_stage_data.py` `first_banners`): the earliest start of the banners a card was featured on or
+  in the odds of (`fb`, `pool` in `public/data/cards.json`, the card pages' firstGacha to the second). Exchange lists don't count: a
+  season's banners share one, which dated 173 cards up to weeks early. `CardSeries.ReleaseTime` is launch day for 531 of 551 series.
+  432 of 549 cards are dated; the 117 never on a banner (event rewards, DR) are judged by their effects alone, so an event card of a
+  later term with only old effects passes (a known gap). The dump's earliest banner is 2023-05-20.
+- **Effects.** Every eActionType a card's skills reach: their effects, and the effects, skills and extra special appeal sets named in
+  their details (branches, a mode's two skills, ドレスカード). Each client's missing ones are from its own enum (`rules.ts` `lacks`):
+  2.4.30 and 2.4.40 up to 42, 4.3.0 and 4.7.0 up to 48 (none of them 908), 4.10.2 up to 56, 4.11.1 up to 57, 4.12.0 all.
+- Non-DR cards refused: 103期第1回 374 of 523, 第7回 310, 104期第11回 184, 105期第12回 18, 106期 12. The game's own last lent decks hold
+  some (103期's: ハッピー至上主義！, Special Thanks, 青とシャボン in 第7回).
+- **The page** says "Not in the game yet when this ran: …" (three names with their members, "and N more") on its own line, with
+  **Copy without them**: a copy named "<deck> (Grand Prix)" with those slots empty (the user's pick), the deck itself untouched; a lent
+  card that's out is unpicked. Fill on a Grand Prix stage takes only cards of the time and no DR. Play and Rehearsal wait until none are
+  left; the service refuses them too (`asked()`, so counted runs and rehearsals alike).
 
 ## Built so far
 
