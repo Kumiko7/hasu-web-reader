@@ -981,8 +981,8 @@ two over a tier choice (Calls / All calls) on 2026-12-19: tiers confused.
   ド！ド！ド！ and 全方位キュン♡ (interwoven with lyric cues: the best anchors); 高卒's 蓮ノ空 mix一覧 (27 songs, one
   fan's list, updated 2026-05-12); 音質派's post (2025-02-15, pre-105期, the most hardcore); lovelivecall (track and
   cast calls only, no MIX: the "mainstream" tier); ハスソラコネクト (コールなし / 裏打ちのみ lists). MIXDEX
-  (hamproductions) is credited for the codex shape (paired kana/romaji rows) and, since 2026-12-27, for 可変3連MIX's
-  timing: every hit on the beat its `rhythm.json` measures (`mixdex/app/src/data/rhythm.json` in
+  (hamproductions) is credited for the codex shape (paired kana/romaji rows) and, since 2026-12-27, for the counted
+  MIX's syllable timing (可変3連, and within the hand-counted words below): every hit on the beat its `rhythm.json` measures (`mixdex/app/src/data/rhythm.json` in
   hamproductions/vibe-code-creations, from ten recordings; the user asked for it). The repo has no licence; nothing
   else of it is copied.
   English names and romaji follow the **Wota Database** (Midnight Aerie, Ashes, Dracil; tinyurl.com/WotaDatabase; the
@@ -1029,7 +1029,14 @@ two over a tier choice (Calls / All calls) on 2026-12-19: tiers confused.
   two). The short version (ド！ド！ド！, アイデンティティ) stops after 翔襲叉: 8 bars against 10. 可変3連MIX
   (ド！ド！ド！'s ラスサビ2, 2026-12-27) is counted back from 突破じゃい over the 16 bars before it (フレフレ私たちへ
   comes in about two beats after the first): eight rows of two bars, a part per syllable on MIXDEX's beat, its gaps
-  as rests. The tempo is the song's `bpm`, from the game's rhythm-game charts (`rhythmgame_chart_<musicId>_<n>`:
+  as rests. **Against MIXDEX** (2026-12-27, its measured スタンダード, 日本語, アイヌ語ゼンキョウ and 混沌): every word
+  counted above starts on MIXDEX's beat but one, アイヌ語's ミョーホントゥスケ, which takes the whole last bar (from its
+  1st beat, not its 2nd). The syllables within now follow MIXDEX too (タイ|ガー swung, ガー on the beat's last quarter;
+  こ|ぐ|れ a quarter beat apart; a word sounds ~0.7 beat and rests till the next), and so do the lead-in's claps (on 1,
+  2, 2&, 3, 4, not five even) and しゃー (from 1, held) 行くぞ (from 3). Kept: the last word held to the verse (MIXDEX's
+  化繊 ends at 14.7), the 20-beat スタンダード with ファイボ ワイパー (MIXDEX's one recording adds 8 beats, ジャージャー
+  held: 40 with the lead-in in 全方位キュン♡'s 38.5-beat gap) and the 8-bar short 混沌 (MIXDEX's short version is
+  written, not measured). `~/.cache/hasu-web-reader/mix-tools/mixdex_beats.py` converts. The tempo is the song's `bpm`, from the game's rhythm-game charts (`rhythmgame_chart_<musicId>_<n>`:
   after the usual decryption a raw-deflate JSON with `Bpms` / `Beats` / `Offset` / `Notes`, `ChartResolver.ToBuildData`
   0x4AF1984); songs with no chart in the final catalog, from their heart score (`musicscore_<musicId>.csv`: in every
   charted song checked, one heart every 4 beats from beat 8). As of 2026-12-19: Dream Believers 162 (chart 105101),
