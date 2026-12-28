@@ -981,7 +981,10 @@ two over a tier choice (Calls / All calls) on 2026-12-19: tiers confused.
   ド！ド！ド！ and 全方位キュン♡ (interwoven with lyric cues: the best anchors); 高卒's 蓮ノ空 mix一覧 (27 songs, one
   fan's list, updated 2026-05-12); 音質派's post (2025-02-15, pre-105期, the most hardcore); lovelivecall (track and
   cast calls only, no MIX: the "mainstream" tier); ハスソラコネクト (コールなし / 裏打ちのみ lists). MIXDEX
-  (hamproductions) is credited for the codex shape (paired kana/romaji rows); none of its data is copied (no licence).
+  (hamproductions) is credited for the codex shape (paired kana/romaji rows) and, since 2026-12-27, for 可変3連MIX's
+  timing: every hit on the beat its `rhythm.json` measures (`mixdex/app/src/data/rhythm.json` in
+  hamproductions/vibe-code-creations, from ten recordings; the user asked for it). The repo has no licence; nothing
+  else of it is copied.
   English names and romaji follow the **Wota Database** (Midnight Aerie, Ashes, Dracil; tinyurl.com/WotaDatabase; the
   user's pick, 2026-12-19) where it has the chant: Standard MIX "Taigā! Faiyā! … Jyā-Jyā!", Japanese MIX "Tora! Hi!
   Jinzō! Seni! …", Variable MIX (Myōhontusuke Plaza), World Chaos MIX "Wā! … Shoushuusha!", Triple Variable MIX,
@@ -991,7 +994,8 @@ two over a tier choice (Calls / All calls) on 2026-12-19: tiers confused.
 - **Tiers.** mainstream: what call guides that skip MIX keep (ズッキュン/バッキュン, Dream Believers' la-la and
   interlude claps); established: the standard MIX and 口上 forms a guide places (スタンダード, 日本語, 混沌, ビスマルク,
   ガチ恋…); hardcore, kept in the data but in neither view since 2026-12-19 (`MixFilter.hardcore`): joke MIX (総武快速 and 半蔵門線, 富士急, パン; ド！ド！ド！'s
-  Hogwarts MIX stays established: two guides place it), calls a guide says not to do (ド！ド！ド！'s ラスサビ2), and single-guide calls a mainstream
+  Hogwarts MIX stays established: two guides place it, and so does its ラスサビ2 可変3連MIX, which 音質派 says not to do:
+  the user wanted it shown, 2026-12-27), and single-guide calls a mainstream
   guide calls disputed (Dream Believers' オーイング, オレモー). A `slot` holds alternatives: the highest tier allowed
   wins, then the first listed.
 - **Left out entirely**, not even in the data: vulgar chants (several みらくらぱーく！ spots, the マン毛エターナル
@@ -1022,7 +1026,10 @@ two over a tier choice (Calls / All calls) on 2026-12-19: tiers confused.
   the downbeats (three bars) and ワールドカオス the 4th; 諸行 木暮 時雨 神楽 a beat each on beats 2 and 4 (parts
   `[1, -1]`: a negative part is a rest); 金剛山 翔襲叉 from the next bar's 2nd beat, a beat a syllable, しゃ two; then
   黒雲 無常 世界混沌 over the last two bars, 世界混沌's せ a half-beat pickup into the last (かい, こん a beat, とん
-  two). The short version (ド！ド！ド！, アイデンティティ) stops after 翔襲叉: 8 bars against 10. The tempo is the song's `bpm`, from the game's rhythm-game charts (`rhythmgame_chart_<musicId>_<n>`:
+  two). The short version (ド！ド！ド！, アイデンティティ) stops after 翔襲叉: 8 bars against 10. 可変3連MIX
+  (ド！ド！ド！'s ラスサビ2, 2026-12-27) is counted back from 突破じゃい over the 16 bars before it (フレフレ私たちへ
+  comes in about two beats after the first): eight rows of two bars, a part per syllable on MIXDEX's beat, its gaps
+  as rests. The tempo is the song's `bpm`, from the game's rhythm-game charts (`rhythmgame_chart_<musicId>_<n>`:
   after the usual decryption a raw-deflate JSON with `Bpms` / `Beats` / `Offset` / `Notes`, `ChartResolver.ToBuildData`
   0x4AF1984); songs with no chart in the final catalog, from their heart score (`musicscore_<musicId>.csv`: in every
   charted song checked, one heart every 4 beats from beat 8). As of 2026-12-19: Dream Believers 162 (chart 105101),
