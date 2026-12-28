@@ -57,14 +57,18 @@ The HTTP captures (2026-06) were taken after the service ended and have no Grand
 | R7 | Safety, guarantee, skip | left out (no values in the dump) | not in the dump |
 | R8 | Day and times | masterdata times are UTC; a day is 04:00–03:59 JST | above |
 
-## Scoring by client version (read 2026-12-27; not built)
+## Scoring by client version (read and built 2026-12-27, #681)
 
-The site scores every Grand Prix by 5.1.0's rules. Older clients scored LOVE differently. The Android builds from 2.4.30 on are
+Each Grand Prix is scored as the client out at its start scored LOVE (`src/stage/engine/rules.ts`: `rulesAt(start)` picks the build,
+`RULES` its rules; `buildSet` takes the Grand Prix's start, the page from its group, the service from `s.gp.times[0]`; the banner says
+"Scored as the game was then (client 2.4.30)" for the ones before 4.11.1). Only the scoring follows the old clients; the rest of the live
+is 5.1.0's (#685), and a deck can hold cards newer than the client (#686). The Android builds from 2.4.30 on are
 on APKPure (its app API, `api.pureapk.com/m/v3/cms/app_version?package_name=com.oddno.lovelive`, lists each with a download link; the
-user OK'd fetching them, 2026-12-27), nothing older: the 2023–24 clients of 103期 and most of 104期 aren't there. Builds read so far, in
+user OK'd fetching them, 2026-12-27), nothing older: the 2023–24 clients of 103期 and most of 104期 aren't there, so those Grand Prix
+take 2.4.30's. Builds read, in
 `~/.cache/hasu-web-reader/old-apk/dl/` and dumped under `.inspect-tmp/idol-stage/ver/<version>/` (`ver/mkver.sh <version> <xapk>`:
 Il2CppDumper with `GenerateStruct`, a `names.db`, and an `rd.sh` that reads that build): 2.4.30, 2.4.40, 4.1.10, 4.2.0, 4.3.0, 4.4.0, 4.5.0,
-4.7.0, 4.10.0, 4.10.2, 4.11.1, 4.12.0, 5.0.0. "First seen" is APKPure's upload date, which can trail the release by days.
+4.7.0, 4.10.0, 4.10.2, 4.11.1, 4.12.0, 5.0.0, 6.0.0. "First seen" is APKPure's upload date, which can trail the release by days.
 
 | Builds (first seen) | LOVE of one collection (`CalculateScore`) | Normal collection's cap (`GetAddScoreMax`) | Heart limit's max | Voltage | Grand Prix in it |
 |---|---|---|---|---|---|
@@ -79,8 +83,20 @@ Il2CppDumper with `GenerateStruct`, a `names.db`, and an `rd.sh` that reads that
 - The masterdata of each time is gone with the server; only the final tables exist. The user said to take the older tables' values
   from the pasted community notes of 2026-12-27 where needed (they agree with the final `StageScoreMultiplierSettings` up to 10,000
   hearts and the final `StageVoltageLevelSettings` from level 41).
-- A comparison of all the card game's methods (`ver/methdiff.py <dirA> <dirB>`, mnemonics and immediates) finds 81 changed even between
-  5.0.0 and 5.1.0, so it needs reading method by method before it says what else changed; only the scoring above has been read.
+- Which build a Grand Prix takes: 2.4.40 from 2025-02-05 (the user's notes; APKPure first has it 02-14), the others from APKPure's first
+  upload (4.3.0 2025-07-18, 4.7.0 09-30, 4.10.2 2026-03-05, 4.11.1 03-10). Three start within days of a change: 804111 (2025-02-06),
+  805104 (2025-07-10, APKPure has 4.2.0 that day and 4.3.0 eight days on) and 805112 (2026-03-11).
+- Before 4.3.0 the levels are `GameDefine.VoltageThresholds` (1, 31, 61, 101, 151, 211, 281, 361, 451, 601: the final table's first ten
+  rows) and the level's base runs 1–10 (`MinBaseValue` 1, `MaxBaseValue` 10). Without the level's rank range, early collections score
+  higher than 5.1.0's: at level 2 with 100 hearts 2.4.30 gives GREAT, 5.1.0 holds it at GOOD.
+- 2.4.30's sum, in order (0x22B3B04): `ceil(f(avg × 120000))` × rank, × count, × LOVE bonus, × SkillLoveBonus, × `f(ValueToFactor + 1)`,
+  × the challenge factor (1), × 0.2 or 1, each step a float; `avg` is `Average` over floats (a double sum, cast back).
+- **6.0.0** (APKPure 2026-12-29 upload, archive.org `link-like-6.0`) is the offline app that came with the service's end:
+  `IsOfflineApp`, `ResourceInitializer.InitializeForAppOffline`, the title screen's offline start, a BGM player with playlists
+  (`OfflineBgmsMaster`, `TPopupBgmPlayer`), credit and copyright popups, stickers designed on the device. Its card game is 5.1.0's: no
+  method added or removed, and the 13 `methdiff.py` still flags differ by one load at a method's edge.
+- `ver/methdiff.py <dirA> <dirB>` compares the card game's methods by mnemonics and immediates, ignoring offsets, branch targets and
+  instruction order. From 2.4.30 to 5.1.0 it finds 778 changed, 259 only in 2.4.30, 982 only in 5.1.0 (#685).
 
 ## Built so far
 
