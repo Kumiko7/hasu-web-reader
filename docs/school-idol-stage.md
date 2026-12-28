@@ -56,7 +56,8 @@ around them, the user's pick of two mockups).
   ImageType 1–4 is the season, the same as the area id's season digits for all 60), and an area as its map, as the stage select draws it
   (`QuestSelectPanel.Setup` 0x3FCFE68, `AreaMapPanel.LoadMapData` 0x49709C4, `AreaMapQuestIcon.Setup` 0x4970D9C): each stage a heart
   (`image_quest_live_stage_icon_on_<season>`: lit when open, unlit when locked) 104 × 80 at its `quest_live_stage_position_<id>` entry
-  (mapType 1; mapType 0 entries are the path's dots), with its level (10 above the centre), the stars it has earned (32 below; none shown
+  (mapType 1; mapType 0 entries are the path's dots), with its level (10 above the centre, in the game's digits: `spriteasset_quest_live_num_stage_lv_{on,off}_<season>`, ten 40 × 40
+  glyphs, `CreateQuestLevelText` 0x497117C; #718), the stars it has earned (32 below; none shown
   for none, a fourth special star for a challenge clear) and its name (83 below, Mochiy Pop P One, white with a brown outline); the pin
   (`image_quest_live_stage_select`) 90 above the stage to play next (`SetMapPin` 0x3FD0C34). Stages pair with icons in list order; the
   server's order isn't in the dump and is taken as ascending (data-not-from-the-dump). The area's name sits in the game's title tab.

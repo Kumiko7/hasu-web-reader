@@ -182,8 +182,8 @@ live/
                            .atlas gzipped, .webp), dance/, bg/, fx/ (cut-ins), ui/, cards/ (with frame/ and chara/ for
                            the result's play report since 2026-12-26: 59 deck frames, 544 cut-outs, 23 MB; logo/, the 34
                            personal Live Grand Prix logos, 2.9 MB, 2026-12-27, docs/grand-prix.md), heart/,
-                           sound/, menu/ (69 of the game's out-game pictures: mode buttons, tickets, hearts, pins, Daily cells,
-                           1.4 MB, export_stage_menu.py) and map/ (the 60 Quest Live area maps, 9 MB, and maps.json, the stages'
+                           sound/, menu/ (77 of the game's out-game pictures: mode buttons, tickets, hearts, pins, Daily cells,
+                           the hearts' level digits, 1.4 MB, export_stage_menu.py) and map/ (the 60 Quest Live area maps, 9 MB, and maps.json, the stages'
                            places, export_stage_maps.py; both 2026-12-28). Under live/ because the signer already serves that prefix
   sifas-so1060/            a SIFAS MV danced by Hasu members (sifas_export.py, a side quest on the beta only;
                            uploaded 2026-12-19, nothing on main links to it): no venue, expressions or items
