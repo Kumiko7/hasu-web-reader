@@ -62,7 +62,9 @@ The HTTP captures (2026-06) were taken after the service ended and have no Grand
 Each Grand Prix is scored as the client out at its start scored LOVE (`src/stage/engine/rules.ts`: `rulesAt(start)` picks the build,
 `RULES` its rules; `buildSet` takes the Grand Prix's start, the page from its group, the service from `s.gp.times[0]`; the banner says
 "Scored as the game was then (client 2.4.30)" for the ones before 4.11.1). Only the scoring follows the old clients; the rest of the live
-is 5.1.0's (#685), and a deck can hold cards newer than the client (#686). The Android builds from 2.4.30 on are
+is 5.1.0's, the user's decision (2026-12-27, #685 closed: its fixes and upgrades keep the stage stable), and a deck can hold cards newer
+than the client (#686). The which-build dates below stay as they are (the user, 2026-12-27). The beta's first preview (103期第7回) had
+its one run scored by 5.1.0's rules before #681; its scores were cleared from the bucket with the user's OK (2026-12-27). The Android builds from 2.4.30 on are
 on APKPure (its app API, `api.pureapk.com/m/v3/cms/app_version?package_name=com.oddno.lovelive`, lists each with a download link; the
 user OK'd fetching them, 2026-12-27), nothing older: the 2023–24 clients of 103期 and most of 104期 aren't there, so those Grand Prix
 take 2.4.30's. Builds read, in

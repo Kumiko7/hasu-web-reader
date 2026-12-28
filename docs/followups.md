@@ -16,9 +16,6 @@ Other sessions have these. Check before starting something that overlaps.
   sign-in, server-replayed runs, daily leaderboards. Phases 0–5 done 2026-12-27 (research and approvals, data and assets, offline
   rehearsals, the run record and its replay, the service `hasu-gp`, the page's banner, runs and rankings); a preview runs on the beta
   until 2027-01-01, and the admin site's Grand Prix tab hides players. Left: the anniversaries' launch, from 2027-01-10.
-- **Live Grand Prix: the rest of the live as the old clients played it** (#685) (2026-12-27, from #681): only the scoring follows the
-  client of each Grand Prix's time; buffs were floats until 4.10.0 and hundreds of the card game's methods changed (`docs/grand-prix.md`).
-  The user's call.
 - **Live Grand Prix: cards newer than the client of its time** (#686) (2026-12-27, from #681): refuse effects the client lacked, keep
   them, or date cards. The user's call.
 - **School Idol Stage's result, against the game** (2026-12-25, checked with #580; the stars' re-export #583 and the voice and music
