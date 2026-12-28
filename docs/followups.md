@@ -71,6 +71,9 @@ Other sessions have these. Check before starting something that overlaps.
   song, unread); X image guides ("<song> mix" / "<song> コール表"); Dream Believers' fufu / fuwa calls; a beat grid
   once the rhythm charts decode. Testers' feedback on tiers and the phone layout (the row sits above one lyric row on a
   portrait phone's 16:9 stage).
+- **Calls: syllables wipe in equal slices** (#691) (2026-12-27, beta only): the counted MIX times each syllable on
+  MIXDEX's beat (#687, #689), but `mixCanvas.ts` gives a token's parts equal shares of its width, so the edge can stop
+  inside a character (ミョーホントゥスケ: 4 parts over 9 characters). A per-token syllable split of the text would fix it.
 - **Karaoke lines nobody has checked by ear** (#139) (2026-12-16; machine-checkable part done 2026-12-16: readings
   from the wiki's romaji, morae off the vocal stem's silences, `SONG_FIXES`; singers, Fanfare!!!'s skit, Natsumeki
   Pain's "Let's enjoy summer time!" and 浮世 from ZuraMaru's lyric videos 2026-12-17, singers for all 70
