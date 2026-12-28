@@ -832,14 +832,20 @@ network, the way the game downloaded each episode and live (`docs/standalone-app
   - Each part or live gets a record, and a file two downloads share is stored once. A download unopened for 14 days is
     removed (`DeleteExpiredCachesAsync`).
   - Records since 2026-12-28 hold the item's picture (`thumb`, downloaded with it) and its episode (`group`).
-- **Where it shows** (since 2026-12-28): a ring on every story part's picture and live tile, Download all for an
-  episode, and a Download button in the viewers themselves (the reader's top bar beside Search, the live viewer's
-  header beside Share); a tap while it runs gives Pause / Cancel, once it's in Play / Remove (`ActionPopup` in `GamePopup.tsx`).
+- **Where it shows** (since 2026-12-28): a ring on every live tile and beside every story part's picture (under it, at
+  the right of PART n), Download all for an episode, and a Download button in the viewers themselves (the reader's top
+  bar beside Search, the live viewer's header beside Share); a tap while it runs gives Pause / Cancel, once it's in
+  Play / Remove (`ActionPopup` in `GamePopup.tsx`).
   The **Downloads tab** (`DownloadsScreen.tsx`; the front page's `?tab=downloads`, last in the phone's bar, and the
-  Settings sheet's Downloads) has the storage bar, what's downloading, what's downloaded by episode with its picture (a
-  tap plays it), the settings and Remove all (the title menu's cache clear). The installed app opened offline starts
+  Settings sheet's Downloads) has the storage bar, what's downloading, what's downloaded, the settings and Remove all (the
+  title menu's cache clear). What's downloaded is one list as a video app's, the last added first (2026-12-28): a story
+  episode is one row (its card from `story_index.json`, offline its first part's picture; its term, how many parts) that
+  opens a page of its parts, a live a row of its own that plays; every picture is cropped to 16:9. The episode's page is
+  the screen's own state, not a history entry (the front page switches tabs with `replaceState` and has no `popstate`). The installed app opened offline starts
   on it, and the other tabs say it's offline with a link to it. In a browser tab that can install the site, the
-  buttons say downloads are in the app and how to install it (`install.tsx`); in one that can't, there are none.
+  buttons say downloads are in the app and how to install it (`install.tsx`); in one that can't, there are none. The
+  phone's bar has the Downloads tab in every browser (2026-12-28, so MENU stays in the middle); outside the app it says
+  how to install it, or that this browser can't.
 - **The worker answers bucket requests from the downloads first:** `<audio>`, `<img>` and fetch, whether the page asked
   the signer or the CDN (`downloadKey` maps both to the same key; files only, not `/sign-prefixes`), with media ranges cut
   from the stored copy.

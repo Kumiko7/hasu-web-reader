@@ -140,6 +140,7 @@ export function DownloadButton({
   what,
   compact = false,
   small = false,
+  bare = false,
   plain,
   here = false,
   resolveItems,
@@ -152,8 +153,10 @@ export function DownloadButton({
   what: string;
   /** an icon in a ring alone (a part's or a live's picture) */
   compact?: boolean;
-  /** compact, 28 px rather than 32 (a story part's picture, 44 px tall) */
+  /** compact, 28 px rather than 32 */
   small?: boolean;
+  /** compact without its dark disc, for a spot beside a picture rather than over it (a story part, under its banner) */
+  bare?: boolean;
   /** a viewer's own toolbar look: `button` its classes whole, `label` its word's (e.g. hidden on a phone), `icon` its
    * icons' size (16 px; the ring round it, overhanging the button's height rather than adding to it) */
   plain?: { button: string; label: string; icon?: number };
@@ -281,7 +284,9 @@ export function DownloadButton({
             : compact
             ? // no position of its own, so the caller's (absolute on a picture's corner) holds: a relative here came after
               // absolute in Tailwind's CSS and won, leaving the button in the row beside a part's picture
-              `flex ${small ? "h-7 w-7" : "h-8 w-8"} items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-sm ${className}`
+              `flex ${small ? "h-7 w-7" : "h-8 w-8"} items-center justify-center rounded-full ${
+                bare ? "text-slate-400 hover:text-white" : "bg-black/60 text-white backdrop-blur-sm"
+              } ${className}`
             : `inline-flex items-center gap-1.5 rounded-full border border-slate-600 px-3 py-1 text-xs text-slate-200 hover:bg-slate-800 ${className}`
         }
       >
