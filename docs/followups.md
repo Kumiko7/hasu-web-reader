@@ -512,9 +512,10 @@ Milestones and status: `docs/campus-roadmap.md` (GitHub milestone "Campus walk")
 - **The standalone app** (#653) (2026-12-27, `docs/standalone-app.md`): the site as an installed PWA on phones and desktop,
   with the game's shell, full English, downloads on demand that play offline, and a beta app. Landed 2026-12-27: a real
   PWA (#654), downloads and offline (#655), beta and stable channels (#656), and the first parts of the game shell (#657:
-  the title screen and Settings, beta only) and English (#658: the UI language, English live names, the audit). Left:
-  machine translation of the song, venue, background and BGM names and of 102期 Shades of Stars (#658); the menu's
-  本日配信 badges, pictures with Japanese baked in, uncaptioned; the rest of the shell (#657).
+  the title screen and Settings, beta only) and English (#658: the UI language, English live names, the audit; then
+  #684: venues, the reader's places and BGM titles and 102期 Shades of Stars as credited machine translation, so the
+  audit finds no Japanese on its ten screens). Left on #658: the generated masterdata table, the coverage report, and
+  captions for the menu's 本日配信 badges (pictures with Japanese baked in). The rest of the shell (#657).
   Electron or an Android APK only later, in a separate repo.
 - **CI: heavy_lock's "with headroom" test fails on GitHub runners** (#618) (2026-12-26, from #617): since #611 it failed
   twice in a row at the lock file's removal (passes on the Mac); looks like a race at the last holder's exit.
