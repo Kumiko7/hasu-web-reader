@@ -281,7 +281,10 @@ live/
                            (4,727), _circleicon (8,063), _announceicon (4,762), _friendicon (7,359), _itemicon_mini
                            (1,274), _soundsettingicon_mini (1,740), _settingicon_mini (2,564) and _etcicon_mini (973);
                            13 files, 73,721 bytes; and the menu window ui_homemenu_contentwindow_kado60.png (6,206; light mode's
-                           window, the dark one is the page's panel). (The exporter writes
+                           window, the dark one is the page's panel). The beta menu's game widget (uploaded 2026-12-27
+                           with the user's OK, #708; `export_home_tabs_ui.py --launchers`, from the asset bundles):
+                           launcher_4_0.webp (School Idol Stage, 35,550 bytes) and launcher_5_0.webp (School Idol
+                           Show, 32,610). (The exporter writes
                            ui_footer_menubtn_line.png as RGBA, 187 bytes with the same pixels: keep the bucket's.)
     face/icon_face_<id>_01.webp  the members' normal face icons the camera dial's idol list shows
                            (the icon_face_* atlas bundle, each sprite on its full 256 px canvas), plus

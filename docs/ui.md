@@ -312,7 +312,13 @@ lines switch without moving.
   (`launcher_1_0`, the button 882 × 218, its top 42 under the window's), 活動記録 (`launcher_2_0`, 60 under it), the gacha
   button (57 under that), the rhythm game's widget (stamina, School Idol Stage and Show; 63 under the gacha button) and,
   60 under the widget, the Icons grid (962 × 436 on the window's foot). The site keeps all but the widget (the rhythm game
-  isn't archived), the grid 60 under the gacha button (1,309 units tall; without the gacha box, 60 under 活動記録):
+  isn't archived), the grid 60 under the gacha button (1,309 units tall; without the gacha box, 60 under 活動記録). The
+  beta keeps the widget's two halves (2026-12-27, #708): School Idol Stage (`launcher_4_0`, 441 × 218, the widget's left
+  half) opens `stage.html`, and School Idol Show (`launcher_5_0`, the right half) is greyed with the grid's "Not archived"
+  band, low beside its notch so its logo shows. They're the pictures `LauncherBannerImage.ImagePath` gives when no
+  `launcherbanners.tsv` row runs; the one dated Stage picture (`launcher_4001`, 2024-01-24–29 and 2024-02-20–03-04) is
+  left out. The stamina gauge and the widget's white 70 % plate are left out too. In English, Stage's caption sits under
+  its picture (the user: not over it), and the grid moves down 46 units for it:
   スクールアイドルコネクト opens the archive list (`live.html`, both kinds); 活動記録 the reader's chapter menu (`?menu=1`);
   the gacha button shows the picture the game showed at this moment in the latest earlier year (`launchersOnThisDay` in
   `src/gacha/onThisDay.ts`, the gacha page's This day rule: the running launcher rows' highest Id) and opens that gacha in the simulator
