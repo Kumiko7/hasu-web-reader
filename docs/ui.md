@@ -279,7 +279,8 @@ the page (one set of ids for the panel's `aria-labelledby`):
   controls are inside its frame and scroll with it.
 - **Wide** (`md` and up): the page's top header, 56 px, `ink` with a `line` foot, sticking to the top as the page scrolls:
   the title on the left (`<h1>` on the front page, link home on subpages), the sections as 14 px text tabs (three on the site, four on the beta) and then the Gacha and Cards links (the chosen one in `fg` over a 2 px foot in the game's tab
-  blue, `ui_common_tab_base_on` #7cb5fd; the others `muted`), and MENU at its right. The tagline stays in the page under it on the front page.
+  blue, `ui_common_tab_base_on` #7cb5fd; the others `muted`), and MENU at its right. The tagline stays in the page under it on the front page's Lives tab only (the
+  other tabs need the room, the user 2026-12-28; on a phone the title row stays on every tab).
   From 1024 px each tab and link has the phone bar's icon before its label (the user, 2026-12-22: "use an icon too like
   we do for the mobile version"), 22 × 18 px: the chosen tab's in the game's gradient, the others' shape in `muted`
   (`TabIcon`, `HEADER_ICON`). Not at 768 px, where the text alone only just fits.
@@ -388,7 +389,9 @@ was the 440 px 活動記録 carousel with the 活動記録 button beside it): a 
 Fes×LIVEs where they happened"), Continue reading (the part left mid-way: its thumbnail, the chapter, the part and line;
 `?resume=1`), then the reader's chapter menu itself, `StorySelector`'s inline variant, the width of the page's column
 (edge to edge on a phone): its 活動記録 header with the segments, the years, the monthly cards with the Fes×LIVEs among
-them, the chosen chapter's synopsis and its parts on their line. One component, so the two stay one design. Each part is a
+them, the chosen chapter's synopsis and its parts on their line. One component, so the two stay one design. The synopsis
+shows in one language (the user, 2026-12-28: both read as clutter): the UI language's here, the reader's subtitle
+languages in its drawer (where "both" keeps both); English falls back to the Japanese where Hasu-KO has none. Each part is a
 link to the reader (`?story=<slug>`, with `&resume=1` for a part left mid-way so the reader finds its saved line by its
 text, as Continue reading's `?resume=1` does). The tab loads `story_index.json` once and hands it to the menu (one
 request, and one note if it fails). The 440 px
