@@ -103,10 +103,16 @@ displayed under each playable voice line on the card page (credited and linked b
   voice file with the Fes×LIVE karaoke's aligner (`NextFire/mms-300m-ForcedAligner-karaoke-ja-Latn`, no Demucs: the
   voices are dry). `scripts/align_card_voices.py --ja-only` writes `data_cache/card_voice_subs_ja.json` (19,464
   phrases, at most 53 characters; 14 min on this Mac's GPU (MPS) for 24.7 h of audio), which `card_details.py` stores as
-  `voiceSubs` (about 0.5 KB gzipped a card). Beta pairs the phrases with the English instead
-  (`data_cache/card_voice_subs.json`), which merges Japanese phrases to fit the English sentences (3,433 of 15,588
-  boxes hold two or more, up to 123 characters): that's why `main` has its own alignment. Lines with several speakers
-  carry each phrase's speaker for its colour.
+  `voiceSubs` (about 0.5 KB gzipped a card). Beta's `data_cache/card_voice_subs.json` is that same file with each
+  phrase given its own piece of the English (since 2026-12-29, #744; `align_card_voices.py` without `--ja-only`,
+  3.5 min, no audio): the Japanese phrasing is the source of truth, and the English line is cut at its punctuation and
+  conjunctions into one piece per phrase. The cuts come from a DP scored by break quality, how the phrase ends
+  (。/？ against . / ?), length drift, names and quotes, and a multilingual sentence embedding
+  (`paraphrase-multilingual-MiniLM-L12-v2`, pinned, from the local Hugging Face cache) matching each piece's
+  meaning to its phrase. Of 17,333 phrases, 43 get no English (a phrase the translator folded into a neighbour, or
+  ふふっ left out); the page shows their Japanese alone. The earlier pairing merged Japanese phrases to fit English
+  sentences and could slip a sentence, showing the previous phrase's English (AURORA FLOWER's message line). Lines
+  with several speakers carry each phrase's speaker for its colour.
 - **Where they show** (`src/gacha/CardVoiceSubtitles.tsx`): LiveSubtitles' box (the speaker's colour on black) over
   the card page's picture, with a 字幕 / Subtitles toggle in its corner, and over the popup's get movie. Every card voice
   plays on `gachaSound`'s one voice channel (`playCardVoice`, `src/gacha/sound.ts`), timed off its audio clock: the get
