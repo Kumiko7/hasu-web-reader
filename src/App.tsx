@@ -43,6 +43,7 @@ import {
 import { StoryDiagnostics } from "./components/StoryDiagnostics";
 import { JapaneseLookupText } from "./components/JapaneseLookupText";
 import { NovelPage } from "./components/NovelPage";
+import { loadStoryFont } from "./characters/storyLine";
 import { CreditsPanel } from "./components/CreditsPanel";
 import { BookmarksPanel } from "./components/BookmarksPanel";
 import { StorySelector } from "./components/StorySelector";
@@ -132,6 +133,7 @@ const SUBTITLE_LANGUAGE_OPTIONS = (
     <option value="both">English + 日本語</option>
     <option value="en">English</option>
     <option value="jp">日本語</option>
+    <option value="jp-game">日本語 (Game)</option>
   </>
 );
 
@@ -541,15 +543,22 @@ export default function App() {
     );
   }, [currentTurn, settings.primaryTranslationId]);
 
+  const gameSubtitleStyle = settings.subtitleLanguages === "jp-game";
+  const isJpOnly = settings.subtitleLanguages === "jp" || gameSubtitleStyle;
+
+  useEffect(() => {
+    if (gameSubtitleStyle) void loadStoryFont();
+  }, [gameSubtitleStyle]);
+
   // the line has typed out once the languages on show have (a novel line's Japanese is on its page, always shown)
   const targetCharCount = useMemo(() => {
     if (!currentTurn) return 0;
     const novel = currentTurn.type === "novel";
     return Math.max(
-      settings.subtitleLanguages !== "jp" ? activeTranslation.text.length : 0,
+      !isJpOnly ? activeTranslation.text.length : 0,
       settings.subtitleLanguages !== "en" || novel ? currentTurn.textJp.length : 0
     );
-  }, [currentTurn, activeTranslation, settings.subtitleLanguages]);
+  }, [currentTurn, activeTranslation, settings.subtitleLanguages, isJpOnly]);
 
   const isTypewriterDone = revealedChars >= targetCharCount;
 
@@ -1406,7 +1415,7 @@ export default function App() {
       subRefitRef.current = () => {};
     };
     // the stage and the copy only exist once the part has loaded (the loading screen returns early below)
-  }, [settings.showSubtitles, Boolean(scenario && currentTurn)]);
+  }, [settings.showSubtitles, gameSubtitleStyle, Boolean(scenario && currentTurn)]);
   // and a new line or subtitle setting refits: the copy's full-size height can stay the same while the text
   // wraps differently when smaller, which the ResizeObserver doesn't see
   useLayoutEffect(() => subRefitRef.current(), [
@@ -1442,7 +1451,7 @@ export default function App() {
   );
   // with Japanese only picked, the translation pickers are hidden (the pick stays for when a translation is back on)
   // and the header's language button reads JA
-  const headerLang = settings.subtitleLanguages === "jp" ? "JA" : (activeTlSource?.lang || "en").toUpperCase();
+  const headerLang = isJpOnly ? "JA" : (activeTlSource?.lang || "en").toUpperCase();
 
   const remainingSec = Math.max(0, scenario.totalDurationSec - currentTurn.timestampSec);
   const currentEpisodeIdx = catalog.findIndex((e) => e.scriptId === scenario.scriptId);
@@ -1574,7 +1583,7 @@ export default function App() {
   // A novel line's Japanese is on the novel page over the picture (NovelPage); the subtitles carry only its translation,
   // and nothing when it has none (102-ep501: no fan translation of Shades of Stars exists) or Japanese only is picked
   const novelLine = currentTurn.type === "novel";
-  const showTranslationSubtitle = settings.subtitleLanguages !== "jp";
+  const showTranslationSubtitle = !isJpOnly;
   const showJapaneseSubtitle = settings.subtitleLanguages !== "en" && !novelLine;
   // (and none once the part's closing has started: every closing with a translation empties the page at once,
   // 105-ep5-part7's)
@@ -2003,7 +2012,7 @@ export default function App() {
         catalog={catalog}
         library={library}
         formatDuration={formatMmSs}
-        synopsisLang={settings.subtitleLanguages}
+        synopsisLang={settings.subtitleLanguages === "jp-game" ? "jp" : settings.subtitleLanguages}
         onClose={() => setSidebarOpen(false)}
         onSelect={openPart}
         onHoverPart={(scriptId) => {
@@ -2731,10 +2740,11 @@ export default function App() {
                   upNextCard("absolute z-30 max-w-[min(22rem,calc(100%-1.5rem))] flex left-3 sm:left-4 top-14")
                 ))}
 
-              {/* Frameless Text-Stroke Bilingual Subtitle Overlay on Stage (exact pjsk.cleista.cc container-query scaling) */}
-              {settings.showSubtitles && (
-                <>
-                  {showSubtitleOverlay && (
+              {/* Frameless Text-Stroke Bilingual Subtitle Overlay on Stage (exact pjsk.cleista.cc container-query scaling,
+                  or the game's centred Japanese message window when 日本語 (Game) is picked) */}
+              {settings.showSubtitles &&
+                (gameSubtitleStyle ? (
+                  showSubtitleOverlay && (
                     <div
                       onClick={handleStageOrKeyAdvance}
                       style={{
@@ -2742,29 +2752,62 @@ export default function App() {
                           !firstTurnReady || openingPlaying || movieShown || (!stageReady && lastTurnNavKindRef.current === "seek")
                             ? "hidden"
                             : "visible",
-                        ["--sub-scale" as string]: subScale,
                       }}
-                      // in orbit view a drag on the subtitles turns the camera, as on the rest of the picture (they
-                      // cover most of a phone's); a tap goes through to the picture, which advances (#183)
-                      className={`cleista-dialogue-overlay z-20 bg-gradient-to-t from-slate-950/75 via-slate-950/35 to-transparent ${
+                      className={`game-subtitle-overlay z-20 ${isFullscreen ? "is-fullscreen" : ""} ${
                         settings.cameraMode === "orbit" ? "orbit-passthrough" : "cursor-pointer"
-                      } ${subFit.noRuby ? "subs-no-ruby" : ""}`}
+                      }`}
+                      lang="ja"
                     >
-                      {subtitleGrid(revealedChars)}
+                      <JapaneseLookupText
+                        tokens={currentTurn.tokensJp}
+                        text={currentTurn.textJp}
+                        lexicon={scenario.lexicon ?? {}}
+                        tags={scenario.lexTags ?? {}}
+                        showFurigana={false}
+                        reserveLayout
+                        maxChars={revealedChars}
+                        className="game-subtitle-message game-subtitle-stroke"
+                      />
+                      {currentTurn.speakerJp.trim() && (
+                        <div className="game-subtitle-name game-subtitle-stroke">
+                          [{currentTurn.speakerJp.trim()}]
+                        </div>
+                      )}
                     </div>
-                  )}
-                  {/* the whole line, unseen, at full size: what the fit below measures (once per line, not
-                      letter by letter as it types out) */}
-                  <div
-                    ref={subMeasureRef}
-                    aria-hidden="true"
-                    style={{ visibility: "hidden", ["--sub-scale" as string]: 1 }}
-                    className="cleista-dialogue-overlay pointer-events-none"
-                  >
-                    {subtitleGrid(9999)}
-                  </div>
-                </>
-              )}
+                  )
+                ) : (
+                  <>
+                    {showSubtitleOverlay && (
+                      <div
+                        onClick={handleStageOrKeyAdvance}
+                        style={{
+                          visibility:
+                            !firstTurnReady || openingPlaying || movieShown || (!stageReady && lastTurnNavKindRef.current === "seek")
+                              ? "hidden"
+                              : "visible",
+                          ["--sub-scale" as string]: subScale,
+                        }}
+                        // in orbit view a drag on the subtitles turns the camera, as on the rest of the picture (they
+                        // cover most of a phone's); a tap goes through to the picture, which advances (#183)
+                        className={`cleista-dialogue-overlay z-20 bg-gradient-to-t from-slate-950/75 via-slate-950/35 to-transparent ${
+                          settings.cameraMode === "orbit" ? "orbit-passthrough" : "cursor-pointer"
+                        } ${subFit.noRuby ? "subs-no-ruby" : ""}`}
+                      >
+                        {subtitleGrid(revealedChars)}
+                      </div>
+                    )}
+                    {/* the whole line, unseen, at full size: what the fit below measures (once per line, not
+                        letter by letter as it types out) */}
+                    <div
+                      ref={subMeasureRef}
+                      aria-hidden="true"
+                      style={{ visibility: "hidden", ["--sub-scale" as string]: 1 }}
+                      className="cleista-dialogue-overlay pointer-events-none"
+                    >
+                      {subtitleGrid(9999)}
+                    </div>
+                  </>
+                ))}
             </div>
 
             {/* 2. Cleista Middle Transport Bar */}
