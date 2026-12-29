@@ -44,6 +44,7 @@ import {
 import { StoryDiagnostics } from "./components/StoryDiagnostics";
 import { JapaneseLookupText } from "./components/JapaneseLookupText";
 import { NovelPage } from "./components/NovelPage";
+import { LanguagePicker } from "./components/LanguagePicker";
 import { loadStoryFont } from "./characters/storyLine";
 import { CreditsPanel } from "./components/CreditsPanel";
 import { BookmarksPanel } from "./components/BookmarksPanel";
@@ -128,15 +129,6 @@ const UP_NEXT_LINES = 3;
 // in for this long, then holds until it's ready (a cached line's gate settles well within it)
 const VOICE_HOLD_MS = 150;
 
-// the stage subtitles' languages, picked in the drawer, the full-screen settings and the panel under the progress bar
-const SUBTITLE_LANGUAGE_OPTIONS = (
-  <>
-    <option value="both">English + 日本語</option>
-    <option value="en">English</option>
-    <option value="jp">日本語</option>
-    <option value="jp-game">日本語 (Game)</option>
-  </>
-);
 
 export default function App() {
   // the story's backgrounds and BGM titles in English (src/i18n/storyTerms.ts)
@@ -1464,8 +1456,8 @@ export default function App() {
   const activeTlSource = scenario.translationSources.find(
     (s) => s.id === settings.primaryTranslationId
   );
-  // with Japanese only picked, the translation pickers are hidden (the pick stays for when a translation is back on)
-  // and the header's language button reads JA
+  // with Japanese only picked, the translations are greyed (the pick stays for when a translation is back on) and the
+  // header's language button reads JA
   const headerLang = isJpOnly ? "JA" : (activeTlSource?.lang || "en").toUpperCase();
 
   const remainingSec = Math.max(0, scenario.totalDurationSec - currentTurn.timestampSec);
@@ -1535,8 +1527,18 @@ export default function App() {
     </label>
   );
 
-  const pickSubtitleLanguages = (value: string) =>
-    setSettings((s) => ({ ...s, subtitleLanguages: value as ReaderSettings["subtitleLanguages"] }));
+  // the subtitle languages (LanguagePicker.tsx), the same in the header's language menu, the settings panel under the
+  // progress bar and the full-screen settings
+  const languagePicker = (opts: { tone?: "panel" | "glass"; wide?: boolean } = {}) => (
+    <LanguagePicker
+      sources={scenario.translationSources}
+      translationId={settings.primaryTranslationId}
+      languages={settings.subtitleLanguages}
+      onLanguages={(subtitleLanguages) => setSettings((s) => ({ ...s, subtitleLanguages }))}
+      onTranslation={selectTranslation}
+      {...opts}
+    />
+  );
 
   // the stage subtitles, with the first `chars` characters of the line shown
   const subtitleGrid = (chars: number) => (
@@ -1837,7 +1839,7 @@ export default function App() {
               )}
             </div>
 
-            {/* Compact Language / Translation Source Pill Button (EN ▾; JA ▾ and Languages only with 日本語 picked) */}
+            {/* Compact language pill (EN ▾, KO ▾, or JA ▾ with 日本語 alone): opens the LanguagePicker */}
             <div className="relative">
               <button
                 type="button"
@@ -1857,39 +1859,9 @@ export default function App() {
 
               {langMenuOpen && (
                 // no wider than the screen beyond the button (100 px in, 12 px spare): at 320 px it ran off the edge
-                <div className="absolute left-0 mt-2 w-[min(18rem,calc(100vw-7rem))] rounded-2xl border border-slate-700/90 bg-[#121b29]/95 p-3.5 shadow-2xl backdrop-blur-xl z-50 space-y-3 text-xs">
-                  {showTranslationSubtitle && (
-                  <div>
-                    <label className="block text-[11px] font-medium text-slate-400 mb-1">
-                      Translation source
-                    </label>
-                    <select
-                      aria-label="Translation source"
-                      value={settings.primaryTranslationId}
-                      onChange={(e) => selectTranslation(e.target.value)}
-                      className="w-full rounded-lg border border-slate-700 bg-[#0b1018] px-2.5 py-1.5 text-slate-100"
-                    >
-                      {scenario.translationSources.map((src) => (
-                        <option key={src.id} value={src.id}>
-                          {src.label}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                  )}
-                  <div>
-                    <label className="block text-[11px] font-medium text-slate-400 mb-1">
-                      Languages
-                    </label>
-                    <select
-                      aria-label="Languages"
-                      value={settings.subtitleLanguages}
-                      onChange={(e) => pickSubtitleLanguages(e.target.value)}
-                      className="w-full rounded-lg border border-slate-700 bg-[#0b1018] px-2.5 py-1.5 text-slate-100"
-                    >
-                      {SUBTITLE_LANGUAGE_OPTIONS}
-                    </select>
-                  </div>
+                // and no taller than the screen under the header (two rows on a phone on its side: 111 px down), or it scrolls
+                <div className="absolute left-0 mt-2 w-[min(18rem,calc(100vw-7rem))] max-h-[calc(100dvh-8rem)] overflow-y-auto overscroll-contain rounded-2xl border border-slate-700/90 bg-[#121b29]/95 p-3.5 shadow-2xl backdrop-blur-xl z-50 text-xs">
+                  {languagePicker()}
                 </div>
               )}
             </div>
@@ -2592,39 +2564,7 @@ export default function App() {
 
                     {/* full screen only, as Cleista's stage-settings-fs-only rows: outside it they're in the panel under the
                         progress bar */}
-                    {isFullscreen && (
-                    <>
-                    <div className="flex items-center gap-2">
-                      <span className="text-slate-300">Languages:</span>
-                      <select
-                        aria-label="Languages:"
-                        value={settings.subtitleLanguages}
-                        onChange={(e) => pickSubtitleLanguages(e.target.value)}
-                        className="rounded-lg border border-white/20 bg-slate-900/90 px-2 py-1 text-slate-100"
-                      >
-                        {SUBTITLE_LANGUAGE_OPTIONS}
-                      </select>
-                    </div>
-
-                    {showTranslationSubtitle && (
-                    <div className="flex items-center gap-2">
-                      <span className="text-slate-300">Translation:</span>
-                      <select
-                        aria-label="Translation source:"
-                        value={settings.primaryTranslationId}
-                        onChange={(e) => selectTranslation(e.target.value)}
-                        className="rounded-lg border border-white/20 bg-slate-900/90 px-2 py-1 text-slate-100"
-                      >
-                        {scenario.translationSources.map((src) => (
-                          <option key={src.id} value={src.id}>
-                            {src.label}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                    )}
-                    </>
-                    )}
+                    {isFullscreen && <div className="basis-full">{languagePicker({ tone: "glass" })}</div>}
                   </div>
 
                   <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5">
@@ -2981,7 +2921,7 @@ export default function App() {
             {/* 3. Inline Collapsible Reading Settings Panel (exact pjsk.cleista.cc drawer style) */}
             {settingsOpen && (
               <div className="rounded-2xl border border-slate-800/90 bg-[#0c1420] p-4 sm:p-5 text-xs text-slate-300 shadow-xl space-y-4">
-                {/* Row 1: Text speed, Languages, Translation source */}
+                {/* Row 1: Text speed, then the languages */}
                 <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
                   <div
                     className="flex items-center gap-2.5"
@@ -3007,38 +2947,10 @@ export default function App() {
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-2">
-                    <span className="text-slate-400">Languages:</span>
-                    <select
-                      aria-label="Languages:"
-                      value={settings.subtitleLanguages}
-                      onChange={(e) => pickSubtitleLanguages(e.target.value)}
-                      className="rounded-lg border border-slate-700/80 bg-[#111b2a] px-2.5 py-1.5 text-slate-100 font-medium"
-                    >
-                      {SUBTITLE_LANGUAGE_OPTIONS}
-                    </select>
+                  {/* a row of its own (the width cap on a box inside, or it sits beside the text speed) */}
+                  <div className="basis-full">
+                    <div className="max-w-2xl">{languagePicker({ wide: true })}</div>
                   </div>
-
-                  {showTranslationSubtitle && (
-                  <div
-                    className="flex items-center gap-2"
-                    title="Select which community or curated translation source to display."
-                  >
-                    <span className="text-slate-400">Translation source:</span>
-                    <select
-                      aria-label="Translation source:"
-                      value={settings.primaryTranslationId}
-                      onChange={(e) => selectTranslation(e.target.value)}
-                      className="rounded-lg border border-slate-700/80 bg-[#111b2a] px-2.5 py-1.5 text-slate-100 font-medium"
-                    >
-                      {scenario.translationSources.map((src) => (
-                        <option key={src.id} value={src.id}>
-                          {src.label}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                  )}
                 </div>
 
                 {/* Row 2: Subtitles, Furigana, Prefetch, 3D Characters & Resolution */}
