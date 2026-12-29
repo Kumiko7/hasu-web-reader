@@ -9,13 +9,14 @@ import { useEscape } from "./escape";
 import { MEMBER_ORDER, type GachaIndex } from "./catalog";
 import { NAMES_EN } from "./listState";
 import { CardCorner } from "./CardCorner";
-import { cardTitle, frameOf, fullArt, getMovie, homeFor, homeMovie, RARITY_ORDER, RARITY_TEXT, thumb, listThumb, type CardEntry, type CardsFile } from "./cards";
+import { cardTitle, frameOf, fullArt, getMovie, homeFor, homeMovie, RARITY_ORDER, RARITY_TEXT, thumb, thumbTrained, listThumb, type CardEntry, type CardsFile } from "./cards";
 import { isVertical, Segmented } from "./CardViewer";
 import { gachaSound, loadSoundJson, useActiveVoice, type ActiveVoice } from "./sound";
 import { cueAt, HeroVoiceSubtitles, useActiveVoiceSub } from "./CardVoiceSubtitles";
 import { BAR_TEXT, fmtLength, LineDownload, VoiceBar, VoiceDock, VoicePicker } from "./VoiceBar";
 import { obtainedAt } from "./cardList";
 import { useMedia } from "../useMedia";
+import { useNowPlaying } from "../nowPlaying";
 import { CornerLoading, HeldLayers, useHeldView, useImageReady, ViewVideo } from "./cardMedia";
 import { canFullscreen, elementFullscreen, enterFullscreen, exitFullscreen, useIsFullscreen, type WebkitVideo } from "./fullscreen";
 import {
@@ -337,6 +338,18 @@ export function CardPage({ series, cards, index, lang, save, list, onBack, onOpe
       .map((m) => ({ m, list: all.filter(([, c]) => c.m.includes(m)).map(([s]) => Number(s)) }))
       .filter((row) => row.list.length > 1);
   }, [cards, card]);
+  const memberName = (m: number) => (lang === "en" ? NAMES_EN[m] : (cards.members[m] ?? "").replace(/\s+/g, ""));
+  const title = !card ? "" : lang === "en" ? (detail?.en?.name ?? card.en ?? card.name) : card.name;
+  // the lock screen's player, for a voice line or a movie: the card's name, its members and its picture as shown
+  useNowPlaying(
+    card
+      ? {
+          title,
+          artist: card.m.map(memberName).join(lang === "en" ? " & " : "・"),
+          artwork: after && card.art.length > 1 ? thumbTrained(series) : thumb(series),
+        }
+      : null
+  );
 
   if (!card) return null;
   const artId = after ? card.art[card.art.length - 1] : card.art[0];
@@ -345,7 +358,6 @@ export function CardPage({ series, cards, index, lang, save, list, onBack, onOpe
   const stage = stages[stageIdx < 0 ? stages.length - 1 : stageIdx];
   const lv = stage ? (level && level >= stage.lv[0] && level <= stage.lv[1] ? level : stage.lv[1]) : 0;
   // (an LR's first stage counts from level 0, GetLevelBoundaries; a card's lowest level is 1)
-  const memberName = (m: number) => (lang === "en" ? NAMES_EN[m] : (cards.members[m] ?? "").replace(/\s+/g, ""));
   const keys = stage ? (mode === "sis" ? stage.sis : stage.rg) : [];
   const shownSkills = keys.map((k) => (k ? detail?.skills[k] : undefined));
   const maxSkillLv = Math.max(1, ...shownSkills.map((s) => (s ? skillLevels(s) : 1)));
@@ -354,7 +366,6 @@ export function CardPage({ series, cards, index, lang, save, list, onBack, onOpe
   const titles = new Map(index?.banners.map((b) => [b.id, b]) ?? []);
   const fb = card.fb ?? [];
   const pool = (card.pool ?? []).filter((g) => !fb.includes(g));
-  const title = lang === "en" ? (detail?.en?.name ?? card.en ?? card.name) : card.name;
   const subTitle = lang === "en" && title !== card.name ? card.name : null;
   // the play bar is up, in the picture's bottom row
   const barUp = !!pageVoice && barShown;
